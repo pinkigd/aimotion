@@ -1,6 +1,41 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "rokor",
+    "title": "Rokor — AI Bookkeeping",
+    "category": "AI & SaaS",
+    "kind": "Full Template",
+    "description": "A dark stone landing page for a bookkeeping product that can explain every number. Includes a working glass dashboard, four animated AI agents, a rule builder that reads plain sentences, and a month-end run the visitor approves.",
+    "tags": [
+      "AI",
+      "SaaS",
+      "Fintech",
+      "Dark",
+      "Glass dashboard",
+      "Landing page",
+      "Scroll animation",
+      "Interactive",
+      "Bento grid",
+      "Pricing"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#F0692A",
+    "variant": "generic",
+    "status": "Live",
+    "createdAt": "2026-12-29",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Full page source in one file, with no framework and no image files\n- Glass dashboard with a moving day timeline and answers to open\n- Four looping AI agent scenes: bills, bank, reminders and cards\n- Rule builder that turns a typed sentence into When, If and Then\n- Seven-step month-end run that waits for the visitor's approval\n- Scattered question chips that sort themselves on scroll\n- Integration map, draggable cards, monthly and yearly pricing, searchable help\n- Colour tokens and full copy, for desktop and phone",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/aimotion/rokor/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/rokor.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "duar-one",
     "title": "Duar One — 3D Electric Bike",
     "category": "E-commerce",
