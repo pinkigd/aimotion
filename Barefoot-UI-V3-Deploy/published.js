@@ -29,7 +29,7 @@ window.BAREFOOT_PUBLISHED = [
     "figmaPrompt": "",
     "framerPrompt": "",
     "codeSnippet": "",
-    "liveUrl": "",
+    "liveUrl": "https://pinkigd.github.io/ai_prompt_website/duar-one/",
     "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/duar-one.jpg",
     "referenceUrl": "",
     "figmaFileUrl": "",
