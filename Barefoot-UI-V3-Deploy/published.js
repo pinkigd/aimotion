@@ -1,6 +1,41 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "duar-one",
+    "title": "Duar One — 3D Electric Bike",
+    "category": "E-commerce",
+    "kind": "Full Template",
+    "description": "A cinematic scroll story for an electric mountain bike. The 3D bike turns a full circle while the Himalaya moves from dawn to noon, sunset and a night that rolls in as a wave. Includes a live paint picker, a climb planner and a reserve form.",
+    "tags": [
+      "3D",
+      "Three.js",
+      "Scroll story",
+      "Product launch",
+      "Ecommerce",
+      "Mobility",
+      "Shader",
+      "Cinematic",
+      "Interactive",
+      "Himalaya"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#E2351D",
+    "variant": "generic",
+    "status": "Live",
+    "createdAt": "2026-12-29",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- 3D electric bike modelled in code, with no 3D files to buy\n- Realistic paint, rubber, chrome and leather materials\n- Dawn, noon, sunset and night Himalayan landscapes\n- Night and paint scenes that roll in as animated waves\n- Motion blur and film-style colour grading\n- Live paint picker, climb planner and reserve form\n- Breadcrumb and scene menu, for desktop and phone",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/duar-one.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "lumi",
     "title": "Lumi — Vitamin C Serum",
     "category": "Beauty & Skincare",
