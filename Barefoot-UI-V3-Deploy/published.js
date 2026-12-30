@@ -1,6 +1,42 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "ember-roast",
+    "title": "Ember Roast — Specialty Coffee",
+    "category": "Food & Drink",
+    "kind": "Full Template",
+    "description": "A dark, film-grain scroll story for a small-batch coffee roaster in Kolkata. One continuous film follows the beans from the bag to the grinder, the bloom and the pour into the cup. Includes an origins map, a guided pour-over with a bloom timer, and a working cart.",
+    "tags": [
+      "Food & Drink",
+      "Coffee",
+      "D2C",
+      "Ecommerce",
+      "Scroll story",
+      "Video scroll",
+      "Cinematic",
+      "Dark",
+      "Film grain",
+      "Interactive map",
+      "Kolkata"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#E8892B",
+    "variant": "generic",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- One sticky scroll film from coffee bag to cup, with eight chapters\n- Hero title that hands straight over into the film\n- Three video editions picked by screen size and connection speed\n- Moving beans, firelight, dust and steam layered over the photos\n- Origins map with Ethiopia, Colombia and Sumatra coffee profiles\n- Guided pour-over: grind, bloom, pour and rest, with a 30-second bloom timer\n- Working cart with grind and quantity choices, and a subscribe form\n- Reduced-motion and slow-connection versions, for desktop and phone",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/ai_prompt_website/ember-roast/site/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/ember-roast.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "rokor",
     "title": "Rokor — AI Bookkeeping",
     "category": "AI & SaaS",
