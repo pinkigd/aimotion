@@ -5,7 +5,7 @@ window.BAREFOOT_PUBLISHED = [
     "title": "Kadam — Shoes from Bengal",
     "category": "E-commerce",
     "kind": "Full Template",
-    "description": "A bright, playful shoe store for six pairs inspired by Bengal: a rickshaw-painted high-top, a hilsa-scale boot, a kadam-flower clog and more. One hero shoe at a time with a huge name behind it, a category rail, shoebox add-to-bag buttons and a working bag.",
+    "description": "A bright, playful shoe store for six pairs inspired by Bengal: a rickshaw-painted high-top, a hilsa-scale boot, a kadam-flower clog and more. One hero shoe at a time with a huge name behind it, a category rail, a floating buy bar with a size stepper, a working bag, and a footer that changes colour and shoe as you point at each name.",
     "tags": [
       "E-commerce",
       "Fashion",
@@ -14,7 +14,6 @@ window.BAREFOOT_PUBLISHED = [
       "Product showcase",
       "Playful",
       "Bengal",
-      "Bangla",
       "Interactive"
     ],
     "featured": true,
@@ -24,12 +23,12 @@ window.BAREFOOT_PUBLISHED = [
     "status": "Live",
     "createdAt": "2026-12-30",
     "aiBuilder": "Claude Code",
-    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Hero product stage: one shoe at a time, floating over a huge outlined name, with blurred neighbours on each side\n- Six pairs, each with its own colour, Bangla name and story: Rickshaw, Hilsa, Kadam, Kantha, Sheuli, Norwester\n- Category rail (high-tops, boots, clogs, low-tops, slip-ons, runners) with search\n- Shoebox-style shop button with price tag, arrows and swipe between pairs\n- Product detail: upper, sole and detail notes with EU size picker\n- \"All six pairs\" grid and a working bag drawer\n- Desktop and phone layouts, with every shoe image and prompt",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Hero product stage: one shoe at a time, floating over a huge outlined name, with blurred neighbours on each side\n- Six pairs, each with its own colour, name badge and story: Rickshaw, Hilsa, Kadam, Kantha, Sheuli, Norwester\n- Category rail (high-tops, boots, clogs, low-tops, slip-ons, runners) with search\n- Floating buy bar: name and price, EU size stepper, Add to bag with a confirmed state, arrows and swipe between pairs\n- Product detail: upper, sole and detail notes with EU size picker\n- \"All six pairs\" grid and a working bag drawer\n- Full-colour interactive footer: point at a shoe name and the colour and shoe change with it\n- Desktop and phone layouts, with every shoe image and prompt",
     "figmaPrompt": "",
     "framerPrompt": "",
     "codeSnippet": "",
     "liveUrl": "https://pinkigd.github.io/aimotion/kadam/",
-    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/kadam.jpg",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/kadam.jpg?v=2",
     "referenceUrl": "",
     "figmaFileUrl": "",
     "framerLiveUrl": ""
