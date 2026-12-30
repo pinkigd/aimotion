@@ -1,6 +1,40 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "kadam",
+    "title": "Kadam — Shoes from Bengal",
+    "category": "E-commerce",
+    "kind": "Full Template",
+    "description": "A bright, playful shoe store for six pairs inspired by Bengal: a rickshaw-painted high-top, a hilsa-scale boot, a kadam-flower clog and more. One hero shoe at a time with a huge name behind it, a category rail, shoebox add-to-bag buttons and a working bag.",
+    "tags": [
+      "E-commerce",
+      "Fashion",
+      "Shoes",
+      "D2C",
+      "Product showcase",
+      "Playful",
+      "Bengal",
+      "Bangla",
+      "Interactive"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#E0306F",
+    "variant": "shop",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Hero product stage: one shoe at a time, floating over a huge outlined name, with blurred neighbours on each side\n- Six pairs, each with its own colour, Bangla name and story: Rickshaw, Hilsa, Kadam, Kantha, Sheuli, Norwester\n- Category rail (high-tops, boots, clogs, low-tops, slip-ons, runners) with search\n- Shoebox-style shop button with price tag, arrows and swipe between pairs\n- Product detail: upper, sole and detail notes with EU size picker\n- \"All six pairs\" grid and a working bag drawer\n- Desktop and phone layouts, with every shoe image and prompt",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/aimotion/kadam/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/kadam.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "choco-noir",
     "title": "Choco Noir — Dark Chocolate",
     "category": "Food & Drink",
