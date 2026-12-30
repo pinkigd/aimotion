@@ -1,6 +1,39 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "juno-koral",
+    "title": "Juno Koral — Motion Artist Portfolio",
+    "category": "Portfolio",
+    "kind": "Full Template",
+    "description": "A bold, scroll-driven portfolio for a motion artist. Her portrait opens under the cursor to show clockwork beneath, sections slide over each other like curtains, headlines come out of a blur letter by letter, and a pinned reel runs through five services.",
+    "tags": [
+      "Portfolio",
+      "Motion design",
+      "Creative",
+      "WebGL",
+      "Scroll animation",
+      "Interactive",
+      "Bold type",
+      "Yellow"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#FFAD00",
+    "variant": "portfolio",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Hero portrait that opens under the cursor: two aligned cutouts blended in WebGL, with the prompts for both pictures\n- Huge two-line name that fits itself beside the face at any window size\n- Sections that slide over a sticky hero and a sticky closing scene like curtains\n- Letter-by-letter blur reveals for statements, headings and quotes\n- Pinned services reel: the heading splits apart and a looping picture column runs between the words\n- Four-step process, film list with a picture that follows the cursor, rolling numbers and a cursor picture trail\n- Closing scene with three cutting backgrounds, drifting powder and fanned cards\n- Full-width footer name that boils like hand-traced line work\n- Fixed menu, desktop, tablet and phone layouts, reduced-motion version, and every image prompt",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/aimotion/juno-koral/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/juno-koral.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "kadam",
     "title": "Kadam — Shoes from Bengal",
     "category": "E-commerce",
