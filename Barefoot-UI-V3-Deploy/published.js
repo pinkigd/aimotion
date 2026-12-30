@@ -1,6 +1,39 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "fizzo",
+    "title": "FIZZO Lime Zap — A Day in Mumbai",
+    "category": "Food & Drink",
+    "kind": "Full Template",
+    "description": "A comic pop-art scroll story for a probiotic soda. One Mumbai day plays out as you scroll: the local train, cutting chai, the dabbawala and vada pav, an afternoon slump and a lime ZAP that shakes the screen, then sunset at the Gateway, until every piece flies into the full poster. A real-time 3D can spins through five flavors.",
+    "tags": [
+      "Food & Drink",
+      "Beverage",
+      "Scroll story",
+      "3D",
+      "WebGL",
+      "Comic",
+      "Pop art",
+      "Lime"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#B8FF3C",
+    "variant": "generic",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Preloader that tracks real image loading, then giant FIZZO letters bounce in and the can drops through them\n- Eight-chapter scroll story over one Mumbai day: local train, cutting chai, dabbawala with spinning wheels, vada pav, the slump, the ZAP, sunset at the Gateway, the full poster\n- Giant kinetic chapter words, a live story clock in the nav and chapter dots\n- The ZAP moment: flash, screen shake, comic speed lines, bubble burst and a lime wipe\n- Real-time 3D can (Three.js) with labels drawn in code for all five flavors, drag to spin\n- Pinned sideways flavor showcase where one 3D can swaps its label as the panels slide past\n- Full-screen menu that jumps to any moment, custom cursor, magnetic buttons, optional fizz and pop sounds\n- Desktop, tablet and phone layouts, reduced-motion version, and every image prompt",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/ai_prompt_website/fizzo/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/fizzo.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "juno-koral",
     "title": "Juno Koral — Motion Artist Portfolio",
     "category": "Portfolio",
