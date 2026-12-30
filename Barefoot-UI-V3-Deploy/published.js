@@ -1,6 +1,41 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "tuli",
+    "title": "Tuli — Brand Designer Portfolio",
+    "category": "Portfolio",
+    "kind": "Full Template",
+    "description": "A warm, playful portfolio for a brand designer. A twisting ribbon of glossy blue 3D beads fills the first screen, swells under the cursor and gathers itself again when you scroll back. Service cards deal out from one pile, pictures unroll behind a wave, and every product, shopfront and character was modelled and rendered in Blender.",
+    "tags": [
+      "Portfolio",
+      "Brand design",
+      "Creative",
+      "3D",
+      "Three.js",
+      "Blender",
+      "Scroll animation",
+      "Interactive",
+      "Playful",
+      "Blue"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#3B60E7",
+    "variant": "portfolio",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Hero ribbon of 748 glossy 3D beads (Three.js) that sways, swells under the cursor, and gathers from scattered beads on every visit\n- Closing hill of 3D beads that rises under the pointer\n- Bead layout and materials made in Blender, with the Python scripts\n- Light serif headings with handwritten words, and copy that comes out of a blur\n- Six service cards that deal out from one pile\n- Selected work that unrolls behind a moving wave\n- Case list with a picture that follows the cursor\n- Four-step process, sample client cards with 3D portraits, and a full-width outlined footer name\n- Five imagined brands with packaging, posters, signage and stationery, all rendered in Blender\n- Desktop and phone layouts, and a reduced-motion version",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/aimotion/tuli/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/tuli.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "fizzo",
     "title": "FIZZO Lime Zap — A Day in Mumbai",
     "category": "Food & Drink",
