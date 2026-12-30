@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jonaki night studio</title>
+<meta name="description" content="Jonaki, a fictional night studio on a pond. Koi, fireflies and lily pads in real-time 3D, from 9 PM to 4 AM as you scroll. Concept site by Pinki Ghosh Dastidar.">
+<meta property="og:title" content="Jonaki night studio">
+<meta property="og:description" content="Good ideas glow in the dark. An interactive 3D concept site by Pinki Ghosh Dastidar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pinkigd.github.io/aimotion/jonaki/">
+<meta property="og:image" content="https://pinkigd.github.io/aimotion/jonaki/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Pinki Ghosh Dastidar">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&family=Doto:wght@900&display=swap">
+<style>
+/* Palette: one night, from 9 PM water to 4 AM water. Fixed for both themes because the subject is night. */
+:root{--water:#05201f;--moon:#eef3e2;--mist:#d3e4dc;--glow:#f4e04d;--koi:#ff6a2b;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--water)}
+body{margin:0;color-scheme:dark;background:linear-gradient(#05201f,#0a3a38 70%,#2c5a58);color:var(--moon);font:400 18px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:6px;border-radius:4px}
+#pond{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+main,footer{position:relative}
+h1,h2{margin:0;font-weight:500;line-height:.94;letter-spacing:-.035em;font-size:clamp(50px,min(11.2vw,19svh),176px)}
+h1 span,h2 span{display:block;white-space:nowrap}
+p{margin:0;max-width:34ch;color:var(--mist)}
+/* Once WebGL draws the type inside the water, the HTML copy stays for readers, search and links but is not painted. */
+.gl [data-gl],.gl [data-gl] *{color:transparent!important}
+.gl [data-gl]::selection,.gl [data-gl] *::selection{color:transparent;background:rgb(244 224 77/.25)}
+section{padding:0 var(--gut)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--gut);pointer-events:none}
+header::before{content:"";position:absolute;inset:0 0 -56px;z-index:-1;background:linear-gradient(rgb(2 16 20/.9),rgb(2 16 20/.66) 48%,transparent)}
+header>*{pointer-events:auto}
+.logo{font:600 34px/1 "Anek Latin",sans-serif;letter-spacing:-.03em;color:#fffdf0;text-decoration:none;padding:10px 0}
+nav{display:flex;align-items:center;gap:4px}
+header>*:not(.cta){text-shadow:0 0 12px rgb(3 22 22/.55)}nav .cta{text-shadow:none}
+nav a{min-height:44px;display:flex;align-items:center;padding:3px 14px 0;text-decoration:none;font-size:20px;font-weight:600;color:#fffdf0;white-space:nowrap}
+nav a:hover{color:var(--glow)}
+nav .cta{background:var(--glow);color:#1b2405;border-radius:99px;padding-inline:20px;margin-left:8px}
+nav .cta:hover{background:#fff29a;color:#1b2405}
+@media(max-width:560px){header{gap:8px;padding-block:12px}.logo{font-size:28px}nav{gap:0}nav a{font-size:16px;padding-inline:8px}nav .cta{padding-inline:14px;margin-left:4px}}
+
+/* Breadcrumb: follows the scroll, and names the project in the middle of the screen or under the pointer, then its type */
+#crumbs{flex:1;justify-content:flex-start;overflow:hidden}
+#crumbs ol{display:flex;align-items:center;list-style:none;margin:0;padding:0;white-space:nowrap}
+#crumbs li{display:flex;align-items:center;animation:crumb .35s ease-out}
+#crumbs li::before{content:"";width:7px;height:7px;margin:2px 5px 0 7px;border:solid #cfe0d8;border-width:2px 2px 0 0;rotate:45deg}
+#crumbs a{padding:3px 7px 0;font-size:20px;font-weight:500;color:#dbe8e1}
+#crumbs a:hover{color:var(--glow)}
+#crumbs [aria-current]{color:var(--glow);font-weight:600}
+@keyframes crumb{from{opacity:0;transform:translateX(-10px)}}
+@media(max-width:1080px){header{flex-wrap:wrap}#crumbs{order:3;flex:0 0 100%;height:32px;margin:-6px 0 0 -7px}#crumbs a{font-size:17px}}
+@media(max-width:400px){header nav a{padding-inline:6px}nav .cta{padding-inline:12px}#crumbs a{font-size:16px;padding-inline:4px}}
+#list li{scroll-margin-top:42vh}
+
+#top{min-height:100svh;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;align-content:flex-end;gap:28px 40px;padding-bottom:max(112px,14svh)}
+#top p{padding-bottom:.6em}
+
+#studio{min-height:150svh;display:flex;flex-direction:column;justify-content:center;gap:48px}
+#studio p{align-self:flex-end;font-size:clamp(20px,2.1vw,30px);line-height:1.35;color:var(--moon);max-width:26ch}
+
+#work{min-height:120svh;display:flex;flex-direction:column;justify-content:center;gap:36px}
+#work h2{font-size:clamp(34px,4vw,60px);line-height:1}
+#work ul{list-style:none;margin:0;padding:0}
+#work a{display:inline-block;padding:12px 0;text-decoration:none}
+#work{padding-top:110px}
+#work b{font-weight:500;font-size:clamp(38px,7vw,108px);line-height:1.08;letter-spacing:-.03em}
+
+#contact{min-height:calc(100svh - 150px);padding-top:100px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:32px}
+#contact a{font-size:clamp(24px,3.6vw,52px);font-weight:500;color:var(--glow);text-decoration:none;padding:8px 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:0 var(--gut) 112px;font-size:16px;color:#eef3e2;text-shadow:0 0 10px #0a2625,0 0 4px #0a2625}
+
+/* The night, told by fireflies: one dot per quarter hour, lit as the hours pass. Drag it to move through the night. */
+#clock{--p:0;position:fixed;z-index:3;left:50%;bottom:10px;translate:-50% 0;width:min(440px,100vw - 48px);height:76px;font:500 15px/1 "Anek Latin",sans-serif;color:var(--moon);text-shadow:0 0 10px rgb(2 16 18/.9),0 0 3px rgb(2 16 18/.8)}
+#clock::before{content:"";position:absolute;inset:-26px -70px -10px;background:radial-gradient(closest-side,rgb(2 16 18/.62),transparent);pointer-events:none}
+#clock i{position:absolute;left:calc(var(--x)*100%);top:calc(46px + var(--y)*1px);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:#cfe0d8;opacity:.65;transition:background .3s,opacity .3s,box-shadow .3s}
+#clock i.on{background:#f7f09a;opacity:1;box-shadow:0 0 7px 1px rgb(214 236 60/.75)}
+#clock b{position:absolute;left:calc(var(--p)*100%);top:calc(46px + var(--by,0)*1px);width:0;height:0}
+#clock b::before,#clock b::after{content:"";position:absolute;border-radius:50%}
+#clock b::before{inset:-23px;background:radial-gradient(closest-side,rgb(232 240 90/.85),rgb(190 226 50/.32) 42%,transparent);animation:breathe 2.6s ease-in-out infinite}
+#clock b::after{inset:-6px;background:#fffbd0;box-shadow:0 0 10px 2px #f4e04d}
+#clock output{position:absolute;left:clamp(34px,calc(var(--p)*100%),calc(100% - 34px));top:4px;translate:-50% 0;font-size:19px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#clock input{position:absolute;inset:14px -14px 0;width:calc(100% + 28px);height:62px;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+#clock input:active{cursor:grabbing}
+#clock:has(input:focus-visible){outline:2px solid var(--glow);outline-offset:10px;border-radius:20px}
+#clock:hover b::before{inset:-30px}
+@keyframes breathe{50%{transform:scale(1.22);opacity:.75}}
+</style>
+</head>
+<body>
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#top" aria-label="Jonaki, back to top">Jonaki</a>
+  <nav id="crumbs" aria-label="Breadcrumb"><ol></ol></nav>
+  <nav aria-label="Main">
+    <a href="#studio">Studio</a><a href="#work">Work</a><a class="cta" href="#contact">Start a project</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top">
+    <h1 data-gl aria-label="Good ideas glow in the dark"><span>Good ideas</span><span>glow in</span><span>the dark</span></h1>
+    <p data-gl>Jonaki is Bangla for firefly. We are a small studio for brands, sites and films, and we do our best thinking after nine.</p>
+  </section>
+
+  <section id="studio">
+    <h2 aria-label="We are the quiet, curious, awake studio"><span data-gl>We are the</span><span data-gl id="word">Quiet</span><span data-gl>studio</span></h2>
+    <p data-gl>When the inbox stops, the good part starts. We sit with one idea until it lights up by itself.</p>
+  </section>
+
+  <section id="work">
+    <h2 data-gl>Made at night</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="contact">
+    <h2 data-gl aria-label="Still up? So are we."><span>Still up?</span><span>So are we.</span></h2>
+    <a data-gl data-lure href="mailto:hello@jonaki.example">hello@jonaki.example</a>
+  </section>
+</main>
+<footer><span>Jonaki is a fictional studio; its projects are samples.</span><span>Concept site by Pinki Ghosh Dastidar</span></footer>
+
+<div id="clock">
+  <div id="dots" aria-hidden="true"></div><b></b>
+  <output id="time" for="hour">9:00 PM</output>
+  <input id="hour" type="range" min="0" max="420" step="1" value="0" aria-label="Time of night" aria-valuetext="9:00 PM">
+</div>
+
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script>
+// ---------- Page parts that work with or without WebGL ----------
+{
+  const work=[['Nodi Radio','Identity and sound'],['Raat Café','Website'],['Shiuli Press','Book covers'],['Half Moon Ferry','Short film']];
+  document.getElementById('list').innerHTML=work.map(([n,k])=>`<li id="${n.toLowerCase().replace(/[^a-z]+/g,'-')}"><a href="#contact" data-gl data-lure data-kind="${k}" aria-label="${n}, ${k}"><b>${n}</b></a></li>`).join('');
+
+  const $=id=>document.getElementById(id);
+  const night=()=>{const m=document.documentElement.scrollHeight-innerHeight;return m>0?Math.min(1,Math.max(0,scrollY/m)):0};
+  const bob=x=>Math.sin(x*11)*5+Math.sin(x*23+1)*2.5;                       // the line of fireflies hangs unevenly
+  $('dots').innerHTML=Array.from({length:29},(_,i)=>`<i style="--x:${i/28};--y:${bob(i/28).toFixed(1)};--s:${i%4?3:6}px"></i>`).join('');
+  const dots=[...$('dots').children],clock=$('clock'),hour=$('hour');
+  const tick=()=>{
+    const p=night(),min=Math.round(p*420/5)*5+21*60,h=Math.floor(min/60)%24,t=`${h%12||12}:${String(min%60).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+    $('time').value=t;hour.value=p*420;hour.setAttribute('aria-valuetext',t);
+    clock.style.setProperty('--p',p);clock.style.setProperty('--by',bob(p).toFixed(2));
+    dots.forEach((d,i)=>d.classList.toggle('on',i/28<=p+.001));
+  };
+  const rows=[...document.querySelectorAll('#list li')],trail=document.querySelector('#crumbs ol'),names={studio:'Studio',work:'Work',contact:'Contact'};let over=null,shown='';
+  const crumbs=()=>{
+    const mid=innerHeight*.5,here=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<=mid).pop()?.id,path=[];
+    if(names[here])path.push([here,names[here]]);
+    let row=null;if(here==='work'){const gap=l=>{const b=l.getBoundingClientRect();return Math.abs((b.top+b.bottom)/2-mid)};row=over||rows.reduce((a,b)=>gap(b)<gap(a)?b:a);const a=row.querySelector('a');path.push([row.id,a.textContent],[row.id,a.dataset.kind])}
+    rows.forEach(l=>l.classList.toggle('now',l===row));
+    const key=path.join();if(key===shown)return;shown=key;
+    path.forEach(([id,name],i)=>{let li=trail.children[i];if(li?.dataset.id===id)return;const el=document.createElement('li'),a=document.createElement('a');el.dataset.id=id;a.href='#'+id;a.textContent=name;el.append(a);li?li.replaceWith(el):trail.append(el)});
+    while(trail.children.length>path.length)trail.lastChild.remove();
+    [...trail.querySelectorAll('a')].forEach((a,i)=>i===path.length-1?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  };
+  rows.forEach(l=>{const on=()=>{over=l;crumbs()},off=()=>{over=null;crumbs()};l.addEventListener('pointerenter',on);l.addEventListener('pointerleave',off);l.addEventListener('focusin',on);l.addEventListener('focusout',off)});
+  addEventListener('scroll',crumbs,{passive:true});addEventListener('resize',crumbs);crumbs();
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+  hour.addEventListener('input',()=>scrollTo({top:hour.value/420*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'}));
+  hour.addEventListener('keydown',e=>{const d={ArrowRight:15,ArrowUp:15,ArrowLeft:-15,ArrowDown:-15}[e.key];if(!d)return;e.preventDefault();hour.value=+hour.value+d;hour.dispatchEvent(new Event('input'))});
+}
+</script>
+
+<script type="module">
+import * as T from 'three';
+
+// ---------- Setup. World units are CSS pixels: x right, y up, 0,0 at the top left of the window ----------
+T.ColorManagement.enabled=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const canvas=document.getElementById('pond');
+const gl=new T.WebGLRenderer({canvas,powerPreference:'high-performance'});
+gl.outputColorSpace=T.LinearSRGBColorSpace;gl.autoClear=false;
+const cam=new T.OrthographicCamera(0,1,0,-1,-2000,2000);
+const under=new T.Scene(),over=new T.Scene(),shade=new T.Scene();   // in the water, on the water, shadows
+const quadCam=new T.OrthographicCamera(-1,1,1,-1,0,1);
+const small=innerWidth<700;
+let W=1,H=1,D=1;
+
+const NOISE=`
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.15;}`;
+const G={uTime:{value:0},uNight:{value:0},uRes:{value:new T.Vector2()},uScroll:{value:0},uSkew:{value:0},uWind:{value:.6},uSky:{value:null},uFly:{value:Array.from({length:small?6:10},()=>new T.Vector3())}};   // shared uniforms
+// PBR: metallic-roughness with GGX specular, Smith shadowing, Schlick Fresnel, a wet clearcoat and a small night-sky environment.
+// Lights are the moon, the sky and the lantern fireflies (uFly: x, y, brightness). Works in linear light, returns sRGB.
+const NF=G.uFly.value.length;
+const PBR=`
+uniform vec3 uFly[${NF}];uniform sampler2D uSky;
+const float PI=3.14159;
+struct Mat{vec3 albedo;float rough;float metal;float coat;float thin;};     // thin: how much light passes through (fins, petals)
+vec3 lin(vec3 c){return pow(max(c,0.),vec3(2.2));}
+vec3 sky(vec3 d,float rough,float night){
+ float dawn=smoothstep(.62,1.,night);
+ vec3 c=mix(vec3(.02,.06,.06),vec3(.06,.16,.15),smoothstep(.1,1.,d.z))*(1.-.6*dawn);
+ vec2 su=d.xy/max(.001,length(d.xy))*sqrt(clamp(1.-d.z,0.,.98))*.5;c+=mix(texture2D(uSky,su*.96+.5).rgb,.25*(texture2D(uSky,su*.4+.5).rgb*2.+texture2D(uSky,vec2(.62,.82)).rgb+texture2D(uSky,vec2(.35,.25)).rgb),rough)*1.15;
+ float k=mix(140.,3.,sqrt(rough));vec3 m=normalize(vec3(.42,.5,.76));
+ return c+vec3(.95,1.,.86)*pow(max(0.,dot(d,m)),k)*mix(2.6,.35,sqrt(rough))*(1.-dawn*.7);}
+float ggx(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(PI*d*d);}
+float smith(float nv,float nl,float a){float k=a*.5;return .25/((nv*(1.-k)+k)*(nl*(1.-k)+k));}
+vec3 fres(float c,vec3 f0){return f0+(1.-f0)*pow(1.-c,5.);}
+vec3 lamp(Mat m,vec3 N,vec3 L,vec3 E){
+ vec3 V=vec3(0.,0.,1.),Hv=normalize(L+V);float nl=max(0.,dot(N,L)),nv=max(.05,N.z),nh=max(0.,dot(N,Hv)),vh=max(0.,dot(V,Hv)),a=max(.03,m.rough*m.rough);
+ vec3 f0=mix(vec3(.04),m.albedo,m.metal),F=fres(vh,f0);
+ vec3 c=((1.-F)*(1.-m.metal)*m.albedo/PI+F*ggx(nh,a)*smith(nv,nl,a))*nl;
+ c+=m.coat*fres(vh,vec3(.04))*min(ggx(nh,.022),14.)*smith(nv,nl,.022)*nl;
+ c+=m.thin*m.albedo/PI*(.35+.65*max(0.,dot(-N,L)))*.8;
+ return c*E;}
+vec3 shadePBR(Mat m,vec3 N,vec3 P,float night,float moon){
+ float dawn=smoothstep(.62,1.,night);vec3 V=vec3(0.,0.,1.),R=reflect(-V,N);
+ vec3 c=lamp(m,N,normalize(mix(vec3(.42,.5,.76),vec3(.36,.78,.5),dawn)),mix(vec3(2.75,3.05,2.75),vec3(3.5,2.2,1.45),dawn)*moon);
+ for(int i=0;i<${NF};i++){vec3 d=vec3(uFly[i].xy,58.)-P;float q=dot(d,d),w=max(0.,1.-q/90000.);
+  c+=lamp(m,N,d/sqrt(q),vec3(1.,.95,.22)*uFly[i].z*w*w*5.5/(1.+q/5200.));}
+ vec3 f0=mix(vec3(.04),m.albedo,m.metal),F=f0+(max(vec3(1.-m.rough),f0)-f0)*pow(1.-max(0.,N.z),5.);
+ c+=(1.-F)*(1.-m.metal)*m.albedo*sky(N,1.,night)*.9+F*sky(R,m.rough,night);
+ c+=m.coat*fres(max(0.,N.z),vec3(.04))*sky(R,.06,night);
+ c*=1.12;c=c*(1.+c*.12)/(1.+c*.42);return pow(c,vec3(1./2.2));}
+`;
+const mat=(vertexShader,fragmentShader,uniforms={},opt={})=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...G,...uniforms},depthTest:false,depthWrite:false,transparent:true,...opt});
+// ---------- Wind waves: eight sharp-crested waves summed, each dragging the next. Returns height and slope ----------
+const WAVES=`uniform float uWind;
+vec3 waves(vec2 p,float t){float a=1.,f=6.5,s=.95,sum=0.;vec3 o=vec3(0.);
+ for(int i=0;i<8;i++){float g=.55+1.25*sin(float(i)*2.1);vec2 d=vec2(cos(g),sin(g));
+  float x=dot(d,p)*f-t*s,w=exp(sin(x)-1.),k=w*cos(x);o+=vec3(w,d*k*sqrt(f/6.5))*a;p-=d*k*a*.028;sum+=a;a*=.77;f*=1.27;s*=1.13;}
+ return o/sum;}`;
+const swell=(x,y,t)=>{let a=1,f=6.5,s=.95,sum=0,h=0,gx=0,gy=0;                 // the same waves on the CPU, so the leaves ride them (three longest are enough)
+  for(let i=0;i<3;i++){const g=.55+1.25*Math.sin(i*2.1),dx=Math.cos(g),dy=Math.sin(g),q=(dx*x+dy*y)*f-t*s,w=Math.exp(Math.sin(q)-1),k=w*Math.cos(q);h+=w*a;gx+=dx*k*a;gy+=dy*k*a;x-=dx*k*a*.028;y-=dy*k*a*.028;sum+=a;a*=.77;f*=1.27;s*=1.13}
+  return[h/sum,gx/sum,gy/sum]};
+const PLAIN=`varying vec2 v,vX;varying vec3 vP;void main(){v=uv;vX=normalize(modelMatrix[0].xy);vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const FULL=`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+const plane=new T.PlaneGeometry(1,1),full=new T.PlaneGeometry(2,2);
+const pass=m=>{const s=new T.Scene(),q=new T.Mesh(full,m);q.frustumCulled=false;s.add(q);return s};
+
+// ---------- Ripples: a wave equation on a small grid, pushed by the pointer and the koi ----------
+const rt=(t,s=0)=>new T.WebGLRenderTarget(4,4,{type:t,samples:s,depthBuffer:s>0,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+let waveA=rt(T.HalfFloatType),waveB=rt(T.HalfFloatType);
+const scene=rt(T.UnsignedByteType,4),shadow=rt(T.UnsignedByteType);
+const MAX=8,drops=[];
+const wave=mat(FULL,`varying vec2 v;uniform sampler2D uPrev;uniform vec2 uCell;uniform float uShift,uAspect;uniform vec4 uDrop[${MAX}];
+void main(){vec2 p=v+vec2(0.,uShift);vec4 c=texture2D(uPrev,p);
+ float s=texture2D(uPrev,p+vec2(uCell.x,0.)).r+texture2D(uPrev,p-vec2(uCell.x,0.)).r+texture2D(uPrev,p+vec2(0.,uCell.y)).r+texture2D(uPrev,p-vec2(0.,uCell.y)).r;
+ float h=(s*.5-c.g)*.982;
+ for(int i=0;i<${MAX};i++){vec2 d=(v-uDrop[i].xy)*vec2(uAspect,1.);h+=uDrop[i].w*exp(-dot(d,d)/(uDrop[i].z*uDrop[i].z));}
+ if(p.y<0.||p.y>1.)h=0.;
+ gl_FragColor=vec4(clamp(h,-1.5,1.5),c.r,0.,1.);}`,
+ {uPrev:{value:null},uCell:{value:new T.Vector2()},uShift:{value:0},uAspect:{value:1},uDrop:{value:Array.from({length:MAX},()=>new T.Vector4(0,0,1,0))}},{blending:T.NoBlending});
+const waveScene=pass(wave);
+const drop=(x,y,r,f)=>{if(drops.length<40)drops.push([x/W,1-y/H,r/H,f])};
+function stepWaves(shift){
+  for(let i=0;i<MAX;i++){const d=drops.shift();wave.uniforms.uDrop.value[i].set(...(d||[0,0,1,0]))}
+  wave.uniforms.uPrev.value=waveA.texture;wave.uniforms.uShift.value=shift;
+  gl.setRenderTarget(waveB);gl.render(waveScene,quadCam);[waveA,waveB]=[waveB,waveA];
+}
+
+// ---------- Atmospheric scattering. A 64x64 map of the whole sky dome seen from the pond, ray-marched only when the hour changes ----------
+// Rayleigh (air), Mie (haze) and ozone, with the Earth's shadow, so blue hour and sunrise come out of the sun's height. The map is equal-area: straight up is the middle, the horizon is the rim.
+const dome=rt(T.HalfFloatType);dome.setSize(64,64);G.uSky.value=dome.texture;
+const skyMat=mat(FULL,`varying vec2 v;uniform vec3 uSun,uMoonDir;uniform float uExpose;
+const float RG=6360.,RT=6460.;const vec3 BR=vec3(5.802,13.558,33.1)*1e-3,BO=vec3(.65,1.881,.085)*1e-3;const float BM=3.996e-3;
+vec3 dens(float h){return vec3(exp(-h/8.),exp(-h/1.2),max(0.,1.-abs(h-25.)/15.));}
+float exitT(float r,float mu){float b=r*mu;return -b+sqrt(max(0.,b*b-(r-RT)*(r+RT)));}
+vec3 ext(vec3 d){return exp(-(BR*d.x+vec3(BM*1.11)*d.y+BO*d.z));}
+vec3 march(vec3 dir,vec3 sun){float r0=RG+.05,mu=max(dir.z,.015),L=exitT(r0,mu);vec3 od=vec3(0.),R=vec3(0.),M=vec3(0.);
+ vec3 o=vec3(0.,0.,r0);dir=normalize(vec3(dir.xy,mu));float last=0.;
+ for(int i=0;i<20;i++){float f=(float(i)+1.)/20.,t=L*f*f,ds=t-last,m=.5*(t+last);last=t;vec3 p=o+dir*m;float r=length(p);vec3 d=dens(r-RG)*ds;od+=d;
+  float b=dot(p,sun),miss=sqrt(max(0.,r*r-b*b));float lit=b>0.?1.:smoothstep(RG-6.,RG+10.,miss);                  // inside the Earth's shadow?
+  if(lit>0.){float LL=exitT(r,b/r);vec3 ol=vec3(0.);for(int j=0;j<8;j++)ol+=dens(max(0.,length(p+sun*LL*(float(j)+.5)/8.)-RG))*LL/8.;
+   vec3 a=ext(od+ol)*lit;R+=a*d.x;M+=a*d.y;}}
+ float c=dot(dir,sun),g=.78;float pr=.0597*(1.+c*c),pm=.1194*(1.-g*g)*(1.+c*c)/((2.+g*g)*pow(1.+g*g-2.*g*c,1.5));
+ return R*BR*pr+M*BM*pm;}
+void main(){vec2 q=v*2.-1.;float l=length(q);if(l>.999)q*=.999/l;float z=1.-dot(q,q);vec3 d=vec3(q*sqrt(max(0.,2.-dot(q,q))),z);
+ vec3 c=march(d,uSun)*uExpose+march(d,uMoonDir)*vec3(.9,1.05,1.)*2.1;
+ gl_FragColor=vec4(c/(1.+c*.55),1.);}`,{uSun:{value:new T.Vector3()},uMoonDir:{value:new T.Vector3(.42,.5,.76).normalize()},uExpose:{value:20}},{blending:T.NoBlending});
+const skyScene=pass(skyMat);let skyAt=-1;
+function drawSky(p){if(Math.abs(p-skyAt)<.0015)return;skyAt=p;
+  const k=Math.max(0,Math.min(1,(p-.5)/.5)),e=k*k*(3-2*k),el=(-15+17.5*e)*Math.PI/180;                          // the sun climbs from 15 degrees under the horizon to just over it
+  skyMat.uniforms.uSun.value.set(.38*Math.cos(el),.925*Math.cos(el),Math.sin(el));skyMat.uniforms.uExpose.value=260-235*e;   // the eye adapts as it gets lighter
+  gl.setRenderTarget(dome);gl.render(skyScene,quadCam)}
+
+// ---------- Pond floor ----------
+const floor=new T.Mesh(full,mat(FULL,NOISE+WAVES+`
+float cells(vec2 p,float t){vec2 i=floor(p),f=fract(p);float d=9.;                                                // distance to the nearest of a set of drifting points
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),h=vec2(hash(i+o),hash(i+o+31.7));vec2 q=o+.5+.42*sin(t+6.283*h)-f;d=min(d,dot(q,q));}return sqrt(d);}
+varying vec2 v;uniform float uNight,uTime,uScroll;uniform vec2 uRes;uniform sampler2D uShadow;
+void main(){vec2 p=vec2(v.x*uRes.x,(1.-v.y)*uRes.y+uScroll*.8)/900.;
+ float n=fbm(p*2.2+uTime*.015),m=fbm(p*7.+n*2.);
+ vec3 a=mix(vec3(.012,.10,.105),vec3(.03,.235,.225),n),b=mix(vec3(.01,.075,.095),vec3(.02,.19,.21),n),c=mix(vec3(.07,.25,.27),vec3(.26,.43,.43),n);
+ vec3 col=mix(a,b,smoothstep(0.,.5,uNight));
+ float dawn=smoothstep(.62,1.,uNight);
+ col=mix(col,c,dawn*.62);
+ col*=.86+.3*m;
+ vec2 u=vec2(v.x*uRes.x,v.y*uRes.y-uScroll)/620.;vec3 wv=waves(u+.05,uTime);vec2 z=u*7.+wv.yz*2.6;                    // caustics: light gathered by the waves above
+ float ca=pow(min(cells(z*.62,uTime*.7),cells(z*.85+5.3,uTime*.55+2.))*1.32,4.);
+ col+=mix(vec3(.06,.27,.23),vec3(.24,.23,.19),dawn)*min(ca,1.3)*(.35+uWind*.75)*(.35+.9*n);
+ vec2 e=vec2(7.,7.)/uRes;float s=0.;
+ for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=texture2D(uShadow,v+vec2(i,j)*e).r;
+ col*=1.-.62*s/25.;
+ gl_FragColor=vec4(col,1.);}`,{uShadow:{value:shadow.texture}},{transparent:false}));
+floor.frustumCulled=false;floor.renderOrder=-10;under.add(floor);
+
+// ---------- Koi. Built straight, then bent along a spine that follows the head ----------
+const N=20,REACH=1.32;
+const koiGeo=(()=>{
+  const P=[],U=[],K=[],I=[],R=48,S=22;
+  const prof=[[0,.004],[.015,.03],[.05,.056],[.12,.083],[.22,.102],[.34,.108],[.48,.096],[.62,.072],[.76,.046],[.88,.029],[.95,.024]];
+  const wid=s=>{let i=0;while(i<prof.length-2&&s>prof[i+1][0])i++;const g=j=>prof[Math.max(0,Math.min(prof.length-1,j))],[s1,a]=g(i),[s2,b]=g(i+1),m1=(b-g(i-1)[1])/(s2-g(i-1)[0]||1),m2=(g(i+2)[1]-a)/(g(i+2)[0]-s1||1),h=s2-s1,t=(s-s1)/h,t2=t*t,t3=t2*t;return Math.max(.003,(2*t3-3*t2+1)*a+(t3-2*t2+t)*h*m1+(3*t2-2*t3)*b+(t3-t2)*h*m2)};
+  const fan=(s0,d0,base,len,a0,a1,side,z,shape,flap)=>{const o=P.length/3,A=16,B=8;
+    for(let i=0;i<=A;i++)for(let j=0;j<=B;j++){const u=i/A,k=j/B,a=a0+(a1-a0)*u,l=len*k*shape(u);
+      P.push(s0+base*(1-u)+Math.cos(a)*l,side*(d0+Math.sin(a)*l),z-.02*k);U.push(u,k);K.push(1,flap*k*side)}
+    for(let i=0;i<A;i++)for(let j=0;j<B;j++){const q=o+i*(B+1)+j;I.push(q,q+1,q+B+1,q+1,q+B+2,q+B+1)}};
+  const round=u=>.62+.38*Math.sin(Math.PI*Math.min(1,u*.8+.15));
+  for(const e of[-1,1]){fan(.225,.08,.05,.215,.25,1.25,e,-.02,round,1);fan(.53,.06,.04,.125,.2,1,e,-.03,round,.5)}
+  fan(.915,0,.0,.33,-.5,.5,1,0,u=>.6+.4*Math.pow(Math.abs(2*u-1),1.3),0);
+  const o=P.length/3;                                             // body
+  for(let i=0;i<=R;i++){const s=.95*Math.pow(i/R,1.25),w=wid(s);for(let j=0;j<S;j++){const a=j/S*Math.PI*2;P.push(s,Math.cos(a)*w,Math.sin(a)*w*1.05);U.push(s,Math.cos(a));K.push(0,0)}}
+  for(let i=0;i<R;i++)for(let j=0;j<S;j++){const a=o+i*S+j,b=o+i*S+(j+1)%S;I.push(a,a+S,b,b,a+S,b+S)}
+  const q=P.length/3;                                             // dorsal fin, folded to one side
+  for(let i=0;i<=20;i++){const u=i/20;for(let j=0;j<=3;j++){const k=j/3;P.push(.3+u*.34+k*.05,k*.038*Math.pow(Math.sin(Math.PI*Math.min(1,u*.85+.12)),.6),.125);U.push(u,k);K.push(2,0)}}
+  for(let i=0;i<20;i++)for(let j=0;j<3;j++){const a=q+i*4+j;I.push(a,a+4,a+1,a+1,a+4,a+5)}
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setAttribute('aKind',new T.Float32BufferAttribute(K,2));
+  g.setIndex(I);g.computeVertexNormals();return g;
+})();
+const koiVert=`uniform vec2 uSpine[${N}];uniform float uLen,uTime,uZ;uniform vec2 uCast;attribute vec2 aKind;
+varying vec2 v;varying vec3 vN,vT,vP;varying float vKind;
+vec2 at(float s){float f=clamp(s/${REACH},0.,.9999)*${N-1}.;int i=int(f);float t=fract(f);
+ vec2 a=uSpine[i>0?i-1:0],b=uSpine[i],c=uSpine[i+1],d=uSpine[i<${N-2}?i+2:${N-1}];
+ return .5*(2.*b+(c-a)*t+(2.*a-5.*b+4.*c-d)*t*t+(3.*b-a-3.*c+d)*t*t*t);}
+void main(){v=uv;vKind=aKind.x;vec3 p=position;
+ p.x+=abs(aKind.y)*.045*sin(uTime*2.1+p.x*3.);p.y*=1.+abs(aKind.y)*.14*sin(uTime*2.1+1.);
+ vec2 c=at(p.x),t=normalize(at(p.x+.02)-at(p.x-.02)),n=vec2(-t.y,t.x);
+ vec3 m=normal;if(vKind<.5&&m.y*position.y+m.z*position.z<0.)m=-m;
+ vN=vec3(t*m.x+n*m.y,m.z);vT=vec3(t,0.);vP=vec3(c+n*p.y*uLen,p.z*uLen);
+ gl_Position=projectionMatrix*viewMatrix*vec4(c+n*p.y*uLen+uCast,uZ+p.z*uLen,1.);}`;
+const koiFrag=NOISE+PBR+`uniform vec3 uBase,uPatch,uInk;uniform vec4 uMix;uniform float uDeepC,uSeed,uNight,uTime;
+varying vec2 v;varying vec3 vN,vT,vP;varying float vKind;
+float dome(vec2 q,float row){vec2 c=vec2(q.x-row-.3,fract(q.y+mod(row,2.)*.5)-.5);return 1.-smoothstep(.3,1.08,length(c*vec2(.92,1.7)));}
+float scale(vec2 q){float w=floor(q.x);return max(dome(q,w),max(dome(q,w-1.),dome(q,w+1.)));}   // height of the overlapping scales
+void main(){vec3 col;float al=1.;Mat m;vec3 T=normalize(vT),n=normalize(vN);
+ float caus=noise(vP.xy*.018+uTime*.35)+noise(vP.yx*.021-uTime*.3);caus=.82+.9*pow(1.-abs(caus-1.),7.);          // moonlight focused by the surface
+ if(vKind<.5){float s=v.x,x=clamp(v.y,-1.,1.);if(n.z<0.)discard;
+  float f=fbm(vec2(s*uMix.x,x*1.1)+uSeed),g=fbm(vec2(s*9.,x*2.)+uSeed*3.7);
+  float red=smoothstep(uMix.y-.025,uMix.y+.025,f),ink=smoothstep(uMix.z,uMix.z+.03,g)*step(.12,s);
+  col=mix(mix(uBase,uPatch,red),uInk,ink);
+  float a=acos(x),body=smoothstep(.17,.25,s)*(1.-smoothstep(.8,.92,s));vec2 q=vec2(s*44.,a*7.5);
+  float h=scale(q),hs=scale(q+vec2(.12,0.))-scale(q-vec2(.12,0.)),ha=scale(q+vec2(0.,.12))-scale(q-vec2(0.,.12));
+  vec3 B=cross(T,n);n=normalize(n-(T*hs+B*ha)*.85*body);                                                          // scale normal map
+  float gill=smoothstep(.014,0.,abs(s-.175-.03*(1.-x*x)))*step(.35,abs(x));
+  m.albedo=lin(col)*mix(1.,.62+.38*h,body)*(1.-.6*gill);
+  m.rough=mix(.36,mix(.5,.27,h),body)+.12*ink;m.metal=body*h*(.34-.2*ink);m.coat=.85;m.thin=0.;
+  float eye=length((vec2(s,abs(x))-vec2(.062,.86))*vec2(1.,.085)),ring=smoothstep(.0165,.0145,eye),pup=smoothstep(.0118,.0098,eye);
+  m.albedo=mix(m.albedo,vec3(.55,.36,.08),ring);m.metal=mix(m.metal,.8,ring);m.albedo=mix(m.albedo,vec3(.004),pup);m.metal*=1.-pup;m.rough=mix(m.rough,.08,ring);m.coat=max(m.coat,ring*2.);
+  col=shadePBR(m,n,vP,uNight,caus);
+ }else{float w=v.x*70.,ray=.5+.5*sin(w);vec3 N=normalize(vec3(cross(vec3(0.,0.,1.),T).xy*cos(w)*.45,1.));
+  m.albedo=lin(mix(uBase,uPatch,vKind>1.5?.75:uMix.w*(1.-v.y*.6)))*(.6+.4*ray);m.rough=.3;m.metal=0.;m.coat=.5;m.thin=.75;
+  col=shadePBR(m,N,vP,uNight,caus);
+  al=vKind>1.5?.85:mix(.92,.36,v.y)*(.78+.22*ray)*smoothstep(1.,.9,v.y);}
+ gl_FragColor=vec4(mix(col,vec3(.03,.2,.2),uDeepC),al);}`;
+// Screen velocity of every point of a koi (where the bent spine is now, minus where it was), for the motion blur
+const koiVel=koiVert.slice(0,koiVert.indexOf('void main')).replace('uniform float uLen','uniform vec2 uPrev[${N}];uniform float uDt,uLen'.replace('${N}',N))
+ +`vec2 was(float s){float f=clamp(s/${REACH},0.,.9999)*${N-1}.;int i=int(f);return mix(uPrev[i],uPrev[i+1],fract(f));}
+void main(){vec3 p=position;vec2 c=at(p.x),t=normalize(at(p.x+.02)-at(p.x-.02)),n=vec2(-t.y,t.x);vec2 o=was(p.x),t2=normalize(was(p.x+.03)-was(p.x-.03)+1e-5),n2=vec2(-t2.y,t2.x);
+ vP=vec3(((c+n*p.y*uLen)-(o+n2*p.y*uLen))/uDt,0.);v=uv;vN=normal;vT=normal;vKind=aKind.x;gl_Position=projectionMatrix*viewMatrix*vec4(c+n*p.y*uLen,0.,1.);}`;
+const cam2=new T.Vector2(),swift=new T.Scene();                                       // draws velocities, not colours
+class Koi{
+  constructor(o){Object.assign(this,o);this.phase=o.seed*3;this.boost=0;
+    this.chain=Array.from({length:N},()=>new T.Vector2());this.spine=this.chain.map(p=>p.clone());
+    const c=h=>({value:new T.Color(h)});
+    const u=this.u={uSpine:{value:this.spine},uLen:{value:1},uZ:{value:this.z},uCast:{value:new T.Vector2()},uBase:c(o.base),uPatch:c(o.patch),uInk:c(o.ink),uMix:{value:new T.Vector4(...o.mix)},uSeed:{value:o.seed},uDeepC:{value:o.deep}};
+    this.mesh=new T.Mesh(koiGeo,mat(koiVert,koiFrag,u,{side:T.DoubleSide,depthTest:true,depthWrite:true}));
+    const sh=new T.Mesh(koiGeo,mat(koiVert,'void main(){gl_FragColor=vec4(1.);}',{...u,uCast:{value:this.cast=new T.Vector2()}},{side:T.DoubleSide}));
+    this.prev=this.chain.map(p=>p.clone());u.uPrev={value:this.prev};u.uDt={value:1};
+    const ve=new T.Mesh(koiGeo,mat(koiVel,`varying vec3 vP;uniform vec2 uCam;void main(){gl_FragColor=vec4(vP.xy-uCam,0.,1.);}`,{...u,uCam:{value:cam2}},{side:T.DoubleSide,blending:T.NoBlending}));ve.frustumCulled=false;ve.renderOrder=o.order;swift.add(ve);
+    this.mesh.frustumCulled=sh.frustumCulled=false;this.mesh.renderOrder=o.order;under.add(this.mesh);shade.add(sh)}
+  place(){this.len=Math.min(Math.max(W*this.size,250),H*.95);this.u.uLen.value=this.len;this.cast.set(-this.len*.16,-this.len*.2);
+    if(!this.set){this.set=1;this.dir=this.face;this.chain.forEach((p,i)=>{const s=i/(N-1)*REACH*this.len,a=this.dir+Math.sin(i*.16)*.25;p.set(this.at[0]*W-Math.cos(a)*s,-this.at[1]*H-Math.sin(a)*s)});this.pick()}}
+  pick(){const l=this.lane;this.goal=[W*(.08+Math.random()*.84),H*(l[0]+Math.random()*(l[1]-l[0]))];this.wait=6+Math.random()*6}
+  move(dt,scroll){this.spine.forEach((p,i)=>this.prev[i].copy(p));this.u.uDt.value=dt;const jump=this.chain[0].y;const h=this.chain[0],seg=this.len*REACH/(N-1);
+    if(scroll)for(const p of this.chain)p.y+=scroll*this.drift;
+    if(h.y>H*.8)for(const p of this.chain)p.y-=H*2.6;if(h.y<-H*1.8)for(const p of this.chain)p.y+=H*2.6;
+    if(Math.abs(h.y-jump)>H)for(const p of this.prev)p.y+=h.y-jump;
+    const dx=this.goal[0]-h.x,dy=-this.goal[1]-h.y,dist=Math.hypot(dx,dy);this.wait-=dt;
+    if(dist<this.len*.35||this.wait<0){this.pick();this.boost*=.3}
+    let da=Math.atan2(dy,dx)-this.dir;da=Math.atan2(Math.sin(da),Math.cos(da));
+    this.boost=Math.max(0,this.boost-dt*.35);const pace=1+this.boost*2.2;
+    this.dir+=Math.max(-1,Math.min(1,da*1.2))*dt*(.55+this.boost*1.3);
+    const v=this.len*.17*pace;h.x+=Math.cos(this.dir)*v*dt;h.y+=Math.sin(this.dir)*v*dt;this.phase+=dt*3.1*pace;this.bend()}
+  bend(){const seg=this.len*REACH/(N-1),c=this.chain;
+    for(let i=1;i<N;i++){const d=c[i].clone().sub(c[i-1]);d.setLength(seg);c[i].copy(c[i-1]).add(d)}
+    for(let i=0;i<N;i++){const a=c[Math.max(0,i-1)],b=c[Math.min(N-1,i+1)],s=i/(N-1),tx=b.x-a.x,ty=b.y-a.y,l=Math.hypot(tx,ty)||1,w=Math.sin(this.phase-s*4.6)*this.len*(.008+.075*s*s);
+      this.spine[i].set(c[i].x-ty/l*w,c[i].y+tx/l*w)}}
+}
+const kois=[
+  new Koi({size:.40,z:300,order:20,seed:1.7,base:'#ff7a33',patch:'#e8420f',ink:'#241512',mix:[4.5,.52,.72,.55],deep:.02,at:[.80,.40],face:2.5,lane:[.12,.8],drift:.75}),
+  new Koi({size:.33,z:-600,order:5,seed:8.3,base:'#f3efe2',patch:'#f0501c',ink:'#1b2326',mix:[4.2,.56,.74,.1],deep:.14,at:[.42,.26],face:.35,lane:[.1,.9],drift:.6})
+];
+
+// ---------- A school of small fish ----------
+const FRY=small?24:46,fry=[];
+const fryGeo=new T.InstancedBufferGeometry();{
+  const p=[],n=8;for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,w=t=>.13*Math.sin(Math.PI*Math.pow(t,.6))+.012;p.push(-a,w(a),0,-b,w(b),0,-a,-w(a),0,-a,-w(a),0,-b,w(b),0,-b,-w(b),0)}
+  p.push(-.95,0,0,-1.3,.16,0,-1.18,0,0,-.95,0,0,-1.18,0,0,-1.3,-.16,0);
+  fryGeo.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  fryGeo.setAttribute('aP',new T.InstancedBufferAttribute(new Float32Array(FRY*4),4));fryGeo.instanceCount=FRY;}
+const fryVert=`attribute vec4 aP;uniform vec2 uCast;varying vec2 v,vX;varying vec3 vP;void main(){v=position.xy;float L=20.+7.*fract(aP.w*7.);vec2 p=position.xy;p.y+=sin(aP.w*40.+p.x*3.5)*.13*p.x;p*=L;
+ float c=cos(aP.z),s=sin(aP.z);vX=vec2(c,s);vP=vec3(aP.xy,-40.);gl_Position=projectionMatrix*viewMatrix*vec4(aP.xy+vec2(p.x*c-p.y*s,p.x*s+p.y*c)+uCast,-300.,1.);}`;
+{const m=new T.Mesh(fryGeo,mat(fryVert,PBR+`varying vec2 v,vX;varying vec3 vP;uniform float uNight;void main(){float y=clamp(v.y/.14,-1.,1.);
+ Mat m;m.albedo=mix(vec3(.62,.86,.80),vec3(.10,.30,.30),smoothstep(.35,0.,abs(y)));m.rough=.24;m.metal=.88;m.coat=.4;m.thin=0.;
+ gl_FragColor=vec4(shadePBR(m,normalize(vec3(vec2(-vX.y,vX.x)*y*.8,1.)),vP,uNight,1.25),.95);}`,{uCast:{value:new T.Vector2()}},{side:T.DoubleSide}));
+ const s=new T.Mesh(fryGeo,mat(fryVert,'void main(){gl_FragColor=vec4(.6);}',{uCast:{value:new T.Vector2(-18,-24)}},{side:T.DoubleSide}));
+ m.frustumCulled=s.frustumCulled=false;m.renderOrder=6;under.add(m);shade.add(s);}
+function moveFry(dt,t,scroll){
+  const gx=W*(.5+.4*Math.sin(t*.11+1)),gy=-H*(.5+.36*Math.sin(t*.17+2)),arr=fryGeo.attributes.aP;
+  fry.forEach((f,i)=>{f.y+=scroll*.5;if(f.y>H*.4)f.y-=H*1.8;if(f.y<-H*1.4)f.y+=H*1.8;
+    let ax=(gx-f.x)*.12,ay=(gy-f.y)*.12,cx=0,cy=0,n=0;
+    for(const o of fry){if(o===f)continue;const dx=o.x-f.x,dy=o.y-f.y,d=dx*dx+dy*dy;if(d<6400){n++;cx+=o.vx;cy+=o.vy;if(d<1100){const k=(1100-d)/1100*34;ax-=dx*k*.25;ay-=dy*k*.25}else{ax+=dx*.12;ay+=dy*.12}}}
+    if(n){ax+=(cx/n-f.vx)*1.5;ay+=(cy/n-f.vy)*1.5}
+    const flee=(x,y,r,p)=>{const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy);if(d<r&&d>0){ax+=dx/d*(r-d)*p;ay+=dy/d*(r-d)*p}};
+    flee(mouse.x,-mouse.y,130,6);for(const k of kois)flee(k.chain[0].x,k.chain[0].y,150,4);
+    f.vx+=ax*dt;f.vy+=ay*dt;const s=Math.hypot(f.vx,f.vy)||1,c=Math.min(150,Math.max(34,s))/s;f.vx*=c;f.vy*=c;f.x+=f.vx*dt;f.y+=f.vy*dt;f.p+=dt*(.12+s*.002);
+    arr.setXYZW(i,f.x,f.y,Math.atan2(f.vy,f.vx),f.p)});
+  arr.needsUpdate=true;
+}
+
+// ---------- Lily pads and shapla flowers, floating on top. [x, page part, y in it, radius, turn, flower] ----------
+// Three different leaves are painted once, at load, into texture maps: colour + outline, and normal + roughness + thinness.
+// Painting once means each leaf can have forked veins, a net of fine veins, blotches, age and insect holes at almost no cost per frame.
+const leafBake=NOISE+`varying vec2 v;uniform float uSeed,uPart;
+vec2 cell(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;                                                     // distances to the two nearest cell centres
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),q=o+vec2(hash(i+o+uSeed),hash(i+o+31.7+uSeed))-f;float d=dot(q,q);if(d<a){b=a;a=d;}else b=min(b,d);}return sqrt(vec2(a,b));}
+float ring(float a,float k,float z){return noise(vec2(cos(a),sin(a))*k+z+uSeed*3.1);}                            // noise that closes around the leaf
+vec2 outline(vec2 p){float r=length(p),a=atan(p.y,p.x);                                                          // x: distance in from the edge, y: distance from the cut
+ float cut=.035+.17*pow(r,1.6)+.05*(noise(vec2(r*4.,step(0.,a)*7.+uSeed))-.5),n=(abs(a)-cut)*max(r,.02);
+ float e=.955-.055*ring(a,1.3,2.)-.022*ring(a,4.,5.)-.012*ring(a,15.,8.)-.13*exp(-max(n,0.)/.085);return vec2(e-r,n);}
+vec3 veins(vec2 p){float r=length(p),a=atan(p.y,p.x),best=9.,line=0.;a+=(noise(p*2.2+uSeed*5.)-.5)*.34*r;         // x: line strength, y: distance to the nearest
+ for(int i=0;i<15;i++){float f=float(i),g=-3.1416+6.2832*(f+.5+.5*(hash(vec2(f,uSeed))-.5))/15.;
+  float d=abs(atan(sin(a-g),cos(a-g)))*r,r1=.34+.2*hash(vec2(f,uSeed+3.)),r2=.66+.12*hash(vec2(f,uSeed+8.));      // each vein forks, then forks again
+  d=abs(d-max(0.,r-r1)*.17);d=abs(d-max(0.,r-r2)*.15);
+  float w=mix(.0125,.0028,smoothstep(.02,.9,r));best=min(best,d);line=max(line,smoothstep(w,w*.25,d)*(1.-.45*r));}
+ return vec3(line,best,r);}
+float net(vec2 p){vec2 q=p+vec2(noise(p*9.),noise(p*9.+4.))*.06;vec2 c=cell(q*11.),d=cell(q*27.);return max(smoothstep(.13,.0,c.y-c.x)*.75,smoothstep(.16,.0,d.y-d.x)*.4);}
+float high(vec2 p){vec3 k=veins(p);vec2 o=outline(p);float a=atan(p.y,p.x);
+ float h=.085*fbm(p*2.3+uSeed*7.)+.030*smoothstep(0.,.085,k.y)-.006*k.x-.0024*net(p)+.006*noise(p*24.+uSeed);     // slow swell, puffed between the veins
+ h+=.10*pow(k.z,6.)*(ring(a,1.8,11.)-.35)+.010*smoothstep(.03,.0,o.x);return h;}                                  // some of the rim curls up, some lies flat
+void main(){vec2 p=(v*2.-1.)*1.02;vec2 o=outline(p);vec3 k=veins(p);float r=k.z,a=atan(p.y,p.x),w=.004;
+ float al=smoothstep(-w,w,o.x)*max(smoothstep(-w,w,o.y),step(r,.012));
+ vec2 hc=floor(p*3.2+uSeed),hq=fract(p*3.2+uSeed)-.5-(vec2(hash(hc+1.),hash(hc+2.))-.5)*.5;                       // insect holes
+ float hr=.05+.07*hash(hc+5.),hd=length(hq)*(1.+.35*noise(hq*14.+hc))-hr*step(.92,hash(hc+uSeed*2.))*step(r,.86)*step(.2,r);
+ bool can=hash(hc+uSeed*2.)>.92;float hole=can?smoothstep(.0,.02,hd):1.,burn=can?smoothstep(.075,.0,hd):0.;al*=hole;
+ float n=fbm(p*2.6+uSeed*9.),m=fbm(p*6.5+uSeed*4.),fine=noise(p*60.);
+ float old=smoothstep(.50,.78,ring(a,1.1,20.)*.75+.35*r*n)*smoothstep(.25,.95,r),wet=net(p);                      // one side ages first
+ vec3 c=mix(vec3(.070,.205,.085),vec3(.185,.375,.125),smoothstep(.25,.75,n));c=mix(c,vec3(.13,.25,.15),.5*m);
+ c=mix(c,vec3(.33,.43,.17),.55*exp(-r*r*14.));                                                                    // paler where the stalk joins
+ c=mix(c,vec3(.20,.105,.085),smoothstep(.56,.70,fbm(p*5.2+uSeed*2.7))*.40*smoothstep(.12,.4,r));                  // the maroon mottling of a shapla leaf
+ c=mix(c,vec3(.50,.48,.14),old*.50);c=mix(c,vec3(.34,.40,.18),wet*.20);c=mix(c,vec3(.47,.58,.28),k.x*.68);
+ vec2 sc=cell(p*7.5+3.);float spot=smoothstep(.17,.09,sc.x)*smoothstep(.76,.88,noise(p*2.4+uSeed*6.));
+ c=mix(c,vec3(.45,.38,.12),smoothstep(.30,.14,sc.x)*smoothstep(.76,.88,noise(p*2.4+uSeed*6.))*.4);c=mix(c,vec3(.17,.10,.05),max(spot*.8,burn*.85));
+ float rim=smoothstep(.055,.0,o.x);c=mix(c,mix(vec3(.36,.13,.09),vec3(.33,.22,.09),ring(a,2.,30.)),rim*(.35+.6*ring(a,3.,40.)));
+ c*=.88+.24*fine;c*=.80+.20*smoothstep(0.,.05,k.y);
+ if(uPart<.5){gl_FragColor=vec4(c,al);return;}
+ const float E=.0035;float h=high(p);vec2 g=vec2(high(p+vec2(E,0.))-h,high(p+vec2(0.,E))-h)/E;vec3 N=normalize(vec3(-g*.85,1.));
+ float rough=.44+.16*(m-.5)+.05*fine-.05*k.x+.28*max(spot,burn)+.12*old,thin=(.30+.35*old)*(1.-.75*k.x);
+ gl_FragColor=vec4(N.xy*.5+.5,rough,thin);}`;
+const LEAF=small?512:1024;
+const leaves=[1.3,4.7,8.2].map(z=>[0,1].map(part=>{const t=new T.WebGLRenderTarget(LEAF,LEAF,{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});
+  t.texture.anisotropy=4;const m=mat(FULL,leafBake,{uSeed:{value:z},uPart:{value:part}},{blending:T.NoBlending});gl.setRenderTarget(t);gl.render(pass(m),quadCam);m.dispose();return t.texture}));
+gl.setRenderTarget(null);
+const padFrag=NOISE+PBR+`varying vec2 v,vX;varying vec3 vP;uniform float uSeed,uNight;uniform sampler2D uLeaf,uBump;
+vec4 bead(vec2 p,float k,float cut,float z){vec2 g=p*k+z,id=floor(g);float h=hash(id+z);vec2 c=(vec2(hash(id+z+3.),hash(id+z+9.))-.5)*.5;float R=(.08+.17*h*h);   // xy: place in the bead, z: is it one, w: its shadow
+ vec2 q=fract(g)-.5-c;q*=1.+.22*(vec2(noise(q*5.+id),noise(q*5.+id+4.))-.5);float on=step(cut,hash(id*1.3+z+20.));
+ return vec4(q/R,on*smoothstep(1.,.88,length(q)/R),on*smoothstep(1.5,.85,length(q/R+vec2(.32,.42))));}
+void main(){vec4 A=texture2D(uLeaf,v);if(A.a<.02)discard;vec4 B=texture2D(uBump,v);vec2 p=v*2.-1.;
+ vec4 b=bead(p,5.5,.70,uSeed*3.),t=bead(p,17.,.74,uSeed*5.);if(b.z<.01)b=vec4(t.xy,t.z,max(t.w,b.w));
+ float safe=texture2D(uLeaf,v,3.).a;safe=smoothstep(.85,1.,safe);b.zw*=safe;                                     // beads keep off the edge
+ vec3 alb=lin(A.rgb)*mix(vec3(1.),vec3(.74,1.32,.95),smoothstep(.62,1.,uNight));vec3 N=vec3(B.rg*2.-1.,0.);N.z=sqrt(max(.05,1.-dot(N.xy,N.xy)));
+ Mat m;m.albedo=alb*(1.-.55*b.w*(1.-b.z));m.rough=B.b;m.metal=0.;m.coat=.10;m.thin=B.a*.5;
+ if(b.z>0.){float q=dot(b.xy,b.xy);vec3 in_=lin(texture2D(uLeaf,v-b.xy*.012).rgb);                                // water: the leaf seen through a tiny lens, lit from the far side
+  float gather=smoothstep(-.15,1.,dot(b.xy,-vec2(.64,.76)));m.albedo=mix(m.albedo,in_*(.80+2.6*gather*gather),b.z);
+  N=normalize(mix(N,vec3(b.xy*.62,sqrt(max(.12,1.-q*.6))),b.z));m.rough=mix(m.rough,.09,b.z);m.coat=mix(m.coat,.9,b.z);}
+ N.xy=vX*N.x+vec2(-vX.y,vX.x)*N.y;N=normalize(N);
+ gl_FragColor=vec4(shadePBR(m,N,vP,uNight,1.),A.a);}`;
+const padCast=`varying vec2 v;uniform sampler2D uLeaf;void main(){gl_FragColor=vec4(texture2D(uLeaf,v).a);}`;
+const softCast=(k,b)=>`varying vec2 v;uniform sampler2D uLeaf;void main(){vec2 q=(v-.5)*1.4+.5;gl_FragColor=vec4(.0,.018,.022,${k}*texture2D(uLeaf,clamp(q,0.,1.),${b}).a*smoothstep(.49,.36,length(v-.5)));}`;
+const bloomCast=`varying vec2 v;void main(){vec2 p=v*2.-1.;float r=length(p),a=atan(p.y,p.x);gl_FragColor=vec4(.0,.018,.022,.62*smoothstep(1.,.35,r*(1.+.09*cos(a*13.))));}`;
+const flowerFrag=PBR+`varying vec2 v,vX;varying vec3 vP;uniform float uNight;
+void main(){vec2 p=v*2.-1.;float r=length(p),a=atan(p.y,p.x);vec2 er=normalize(p+1e-4),et=vec2(-er.y,er.x);vec3 alb=vec3(0.),N=vec3(0.,0.,1.);float al=0.,ao=1.;
+ for(int k=0;k<4;k++){float f=float(k),n=13.-f*2.,R=.96-.2*f,b=a+f*.27,s=6.2832/n,q=(fract(b/s)-.5)*2.;
+  float t=r/R,w=1.06*pow(max(0.,1.-t),.55)*(.55+.9*t),in_=smoothstep(w,w-.07,abs(q))*step(t,1.),u=clamp(q/max(w,.01),-1.,1.);
+  vec3 c=mix(vec3(.98,.97,.9),vec3(.93,.52,.66),pow(t,1.7)*(.9-f*.16));c*=.95+.05*cos(u*22.);
+  vec3 M=normalize(vec3(-et*u*.75-er*(.55-.75*t+.08*f)+et*sin(u*22.)*.05,1.));                                      // cupped petals with fine ribs
+  alb=mix(alb,lin(c),in_);N=normalize(mix(N,M,in_));ao=mix(ao,(.42+.12*f+.46*t)*(1.-.3*u*u),in_);al=mix(al,1.,in_);}
+ float d=smoothstep(.2,.17,r),st=sin(a*22.);alb=mix(alb,lin(mix(vec3(1.,.82,.2),vec3(.92,.5,.08),.5+.5*st)),d);N=normalize(mix(N,vec3(er*r*3.+et*st*.4,1.),d));ao=mix(ao,1.,d);al=max(al,d);
+ if(al<.01)discard;N.xy=vX*N.x+vec2(-vX.y,vX.x)*N.y;
+ Mat m;m.albedo=alb*ao;m.rough=.48;m.metal=0.;m.coat=.12;m.thin=.42*(1.-d);gl_FragColor=vec4(shadePBR(m,N,vP,uNight,1.),al);}`;
+const PADS=[[1.02,0,1.0,.14,2.4,0],[.89,0,1.06,.08,.6,1],[.0,0,.04,.1,-.7,0],[.4,0,.0,.05,2,0],
+ [.98,1,.2,.13,2.8,0],[.9,1,.06,.065,.9,0],[.03,1,1.02,.16,.2,1],[.17,1,1.1,.07,1.9,0],[.6,1,1.14,.055,-2,0],
+ [1,2,.1,.12,3,1],[.55,2,.03,.05,1,0],[.99,2,1.1,.17,2.2,0],[.84,2,1.17,.07,-.6,0],
+ [.9,3,.62,.12,2.6,1],[.78,3,.76,.06,.4,0],[1,3,.84,.1,-2.4,0]];
+const pads=PADS.map((d,i)=>{const L=leaves[i%3],s={uSeed:{value:i*1.37+.4},uLeaf:{value:L[0]},uBump:{value:L[1]}},m=new T.Mesh(plane,mat(PLAIN,padFrag,s)),c=new T.Mesh(plane,mat(PLAIN,padCast,s));
+  m.renderOrder=1+i*.02;over.add(m);shade.add(c);const sh=new T.Mesh(plane,mat(PLAIN,softCast('.6','4.5'),s));sh.renderOrder=.99+i*.02;over.add(sh);let fs=null;const h=new T.Mesh(plane,mat(PLAIN,padCast.replace('gl_FragColor=vec4(','float k=(').replace(/;}$/,';if(k<.5)discard;gl_FragColor=vec4(0.,0.,0.,1.);}'),s,{blending:T.NoBlending}));h.renderOrder=50;swift.add(h);let f=null;if(d[5]){f=new T.Mesh(plane,mat(PLAIN,flowerFrag));f.renderOrder=2;over.add(f);fs=new T.Mesh(plane,mat(PLAIN,bloomCast));fs.renderOrder=1.9;over.add(fs)}return{d,m,c,h,f,sh,fs,sq:.92+.08*((i*.618)%1)}});
+const parts=[...document.querySelectorAll('section')];let tops=[];
+function movePads(t,sy){const R=Math.max(W,H*.8);
+  for(const[i,p]of pads.entries()){const[x,s,y,r,a]=p.d,q=tops[s],big=R*r*2;let bx=x*W+Math.sin(t*.4+i*2)*5,by=-(q[0]+y*Math.min(q[1],H*1.2)-sy)+Math.cos(t*.33+i)*5;const[lift,gx,gy]=swell(bx/620,(by-sy)/620,t),k=G.uWind.value,rot=a+Math.sin(t*.22+i*1.7)*.07;
+    bx+=gx*k*34;by+=gy*k*34;const size=big*(1+(lift-.45)*k*.09);for(const o of[p.m,p.c,p.h,p.sh]){o.scale.set(size,size*p.sq,1);o.rotation.z=rot}
+    p.m.position.set(bx,by,0);p.h.position.copy(p.m.position);p.sh.position.set(bx-size*.022,by-size*.03,0);p.sh.scale.multiplyScalar(1.4);p.c.position.set(bx-size*.12,by-size*.16,0);p.m.visible=p.sh.visible=by<size&&by>-H-size;
+    if(p.f){p.f.visible=p.m.visible;p.f.scale.setScalar(size*.62);p.f.rotation.z=rot*1.4;p.f.position.set(bx-Math.cos(rot)*size*.2,by-Math.sin(rot)*size*.2,0);p.fs.visible=p.m.visible;p.fs.scale.setScalar(size*.68);p.fs.rotation.z=p.f.rotation.z;p.fs.position.set(p.f.position.x-size*.035,p.f.position.y-size*.05,0)}}}
+
+// ---------- Fireflies. They gather along whatever link you point at ----------
+const FLY=small?26:48,flies=Array.from({length:FLY},(_,i)=>({x:Math.random(),y:Math.random(),a:Math.random()*6.28,s:Math.random(),b:Math.random()*6.28,i}));
+const flyGeo=new T.BufferGeometry();flyGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(FLY*3),3));flyGeo.setAttribute('aL',new T.BufferAttribute(new Float32Array(FLY*2),2));
+const flyMat=(k,frag)=>mat(`attribute vec2 aL;uniform float uD;varying float l;void main(){l=aL.x;gl_Position=projectionMatrix*viewMatrix*vec4(position.xy${k>1?'+vec2(-14.,-26.)':''},0.,1.);gl_PointSize=aL.y*uD*${k.toFixed(1)};}`,frag,{uD:{value:1}},{blending:T.AdditiveBlending});
+const flyTop=new T.Points(flyGeo,flyMat(1,`varying float l;void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*90.)*1.4,h=pow(max(0.,1.-d),2.6)*.42;gl_FragColor=vec4(mix(vec3(.72,.9,.16),vec3(1.,.98,.62),g)*(g+h)*l,1.);}`));
+const flyLow=new T.Points(flyGeo,flyMat(2.2,`varying float l;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(.42,.5,.08)*pow(max(0.,1.-d),2.2)*.42*l,1.);}`));
+flyTop.frustumCulled=flyLow.frustumCulled=false;flyTop.renderOrder=9;flyLow.renderOrder=-5;over.add(flyTop);under.add(flyLow);
+let lure=null;
+for(const a of document.querySelectorAll('[data-lure]')){const on=()=>{lure=a},off=()=>{if(lure===a)lure=null};a.addEventListener('pointerenter',on);a.addEventListener('focus',on);a.addEventListener('pointerleave',off);a.addEventListener('blur',off)}
+function moveFlies(dt,t,scroll){const P=flyGeo.attributes.position,L=flyGeo.attributes.aL,at=lure||document.querySelector('#list li.now a'),b=at&&at.getBoundingClientRect(),dawn=1-Math.max(0,G.uNight.value-.8)*2.5;
+  const team=b?Math.min(FLY-NF,Math.max(6,Math.round(b.width/26))):0;                        // only as many as the word needs, and never the big lantern ones
+  for(const f of flies){const j=f.i-NF,in_=j>=0&&j<team;f.y+=scroll/H*(.9+f.s*.35);if(f.y>1.08)f.y-=1.16;if(f.y<-.08)f.y+=1.16;     // y is up from the bottom edge
+    f.a+=(Math.sin(t*.7+f.i*3.1)+Math.sin(t*1.3+f.i))*dt*.9;
+    if(in_){const u=(j+.5+(f.s-.5)*.5)/team,tx=(b.left+u*b.width)/W,ty=1-(b.bottom-6+Math.sin(t*2+f.i)*5)/H,k=1-Math.exp(-dt*3.2);f.x+=(tx-f.x)*k;f.y+=(ty-f.y)*k}
+    else{const v=(12+f.s*20)*dt;f.x+=Math.cos(f.a)*v/W;f.y+=Math.sin(f.a)*v/H;if(f.x<-.04)f.x=1.04;if(f.x>1.04)f.x=-.04}
+    const blink=in_?.5+.18*Math.sin(t*2+f.b):Math.pow(.5+.5*Math.sin(t*(.8+f.s)+f.b),2)*.95+.12;
+    P.setXYZ(f.i,f.x*W,-(1-f.y)*H,0);const lit=blink*Math.max(.45,dawn);L.setXY(f.i,lit,(small?44:58)+(f.i<NF?70:f.s*46));if(f.i<NF)G.uFly.value[f.i].set(f.x*W,-(1-f.y)*H,lit)}
+  P.needsUpdate=L.needsUpdate=true}
+
+// ---------- Type in the water: each [data-gl] block is painted from its real HTML layout ----------
+const blocks=[...document.querySelectorAll('[data-gl]')].map(el=>{const c=document.createElement('canvas'),tex=new T.CanvasTexture(c);tex.minFilter=T.LinearFilter;tex.generateMipmaps=false;
+  const m=new T.Mesh(plane,mat(`varying vec2 v;uniform float uSkew;void main(){v=uv;vec4 p=modelMatrix*vec4(position,1.);p.x+=(uv.y-.5)*uSkew*modelMatrix[1][1];gl_Position=projectionMatrix*viewMatrix*p;}`,`varying vec2 v;uniform sampler2D uTex;void main(){vec4 c=texture2D(uTex,v);if(c.a<.004)discard;gl_FragColor=c;}`,{uTex:{value:tex}}));
+  m.renderOrder=10;m.frustumCulled=false;under.add(m);return{el,c,tex,m}});
+const PAD=24;let inkRoot=null;
+function paint(b,lit=0){                                         // lit: how many letters have settled; the rest are firefly dots
+  const{el,c,tex}=b,r=el.getBoundingClientRect(),k=Math.min(2,Math.max(D,1.5)),g=c.getContext('2d'),w=Math.ceil((r.width+PAD*2)*k),h=Math.ceil((r.height+PAD*2)*k);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h;tex.dispose()}
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,r.width+PAD*2,r.height+PAD*2);
+  b.x=r.left-PAD;b.y=r.top+scrollY-PAD;b.w=w/k;b.h=h/k;
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),range=document.createRange();let n;
+  while(n=walk.nextNode()){const cs=getComputedStyle(n.parentElement);
+    g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;if('letterSpacing'in g)g.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing;g.fillStyle=b.ink.get(n.parentElement);
+    for(const m of n.data.matchAll(/\S+/g)){range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);const q=range.getBoundingClientRect(),x=q.left-b.x,y=q.top+scrollY-b.y,base=y+g.measureText('x').fontBoundingBoxAscent;
+      if(b.code==null){g.fillText(m[0],x,base);continue}
+      const done=b.code.word.slice(0,b.code.k);g.fillText(done,x,base);const at=x+g.measureText(done).width;
+      g.save();g.font=`900 ${cs.fontSize} Doto`;g.fillStyle='#f4e04d';g.shadowColor='rgb(244 224 77/.8)';g.shadowBlur=18*k;g.fillText(b.code.rest,at,base);g.restore()}}
+  tex.needsUpdate=true}
+const wordEl=document.getElementById('word'),word=blocks.find(b=>b.el===wordEl);
+{let i=0;const words=['Quiet','Curious','Awake'],abc='ABCDEFGHKLMNPRSTUVXYZ2345789';
+ const spin=()=>{const r=wordEl.getBoundingClientRect();if(document.hidden||r.bottom<0||r.top>innerHeight)return;
+  i=(i+1)%words.length;const w=words[i];wordEl.textContent=w;let s=0;
+  const go=()=>{const k=Math.max(0,s-6);if(k>=w.length){word.code=null;paint(word);if(calm)frame();return}
+    word.code={word:w,k,rest:[...w.slice(k)].map(()=>abc[Math.random()*abc.length|0]).join('')};paint(word);s++;setTimeout(go,75)};
+  if(calm){paint(word);frame()}else go()};
+ setInterval(spin,3600)}
+
+// ---------- Final pass: bend everything through the ripples, add moonlight ----------
+const final=mat(FULL,NOISE+WAVES+`varying vec2 v;uniform sampler2D uScene,uWave,uSky;uniform vec2 uCell,uRes,uMoon;uniform float uTime,uNight,uScroll,uMoonR;
+void main(){float asp=uRes.x/uRes.y;
+ float hx=texture2D(uWave,v+vec2(uCell.x,0.)).r-texture2D(uWave,v-vec2(uCell.x,0.)).r,hy=texture2D(uWave,v+vec2(0.,uCell.y)).r-texture2D(uWave,v-vec2(0.,uCell.y)).r;
+ vec2 g=clamp(vec2(hx,hy),-.6,.6);
+ vec3 wv=waves(vec2(v.x*uRes.x,v.y*uRes.y-uScroll)/620.,uTime);vec2 sw=wv.yz*uWind,fine=waves(vec2(v.x*uRes.x,v.y*uRes.y-uScroll)/190.+3.,uTime*1.5).yz*uWind;                              // wind waves
+ vec2 b=g*.068+sw*.017;vec2 off=b*vec2(1./asp,1.);
+ vec3 c=vec3(texture2D(uScene,v+off*1.06).r,texture2D(uScene,v+off).g,texture2D(uScene,v+off*.94).b);
+ float dawn=smoothstep(.62,1.,uNight);
+ vec3 rn=normalize(vec3(-(sw*1.5+fine*1.1)-g*2.2,1.));vec2 rd=2.*rn.xy*rn.z+vec2((v.x-.5)*.7,(v.y-.30)*1.25);rd/=max(1.,length(rd)*1.03);      // the far, upper water is seen at a lower angle, so it mirrors the horizon
+ float fr=.05+.95*pow(1.-rn.z*mix(1.,.42,smoothstep(.1,1.15,v.y)),3.2);vec3 refl=pow(max(texture2D(uSky,rd*.5+.5).rgb,0.),vec3(.4545));
+ float keep=1.-.85*smoothstep(.55,.8,dot(c,vec3(.3,.6,.1)));                                                       // pale type is not washed out by the reflection
+ refl*=mix(vec3(1.),vec3(1.06,.80,.70),dawn);float rk=clamp(fr*(.75+.55*dawn),0.,.6)*keep;c=c*(1.-rk*.75)+refl*rk;
+ vec2 m=(v-uMoon)*vec2(asp,1.)+g*.2+sw*vec2(.19,.11)+fine*vec2(.075,.03);float d=length(m)/uMoonR;   // the moon, broken by water
+ float disc=smoothstep(1.03,.94,d),crater=fbm(m/uMoonR*2.1+4.);
+ vec3 mc=mix(vec3(.98,.98,.87),vec3(.80,.89,.84),smoothstep(.38,.75,crater))*(1.-.12*d*d);
+ float show=1.-dawn;c=mix(c,1.-(1.-c)*(1.-mc*.96),disc*show);c+=vec3(.28,.42,.36)*exp(-max(0.,d-1.)*1.7)*.42*show*(1.-disc);
+ vec3 n=normalize(vec3(-g*5.,1.));vec3 L=normalize(vec3(uMoon-v,.55));
+ float s=pow(max(0.,dot(n,normalize(L+vec3(0.,0.,1.)))),26.)-pow(max(0.,normalize(L+vec3(0.,0.,1.)).z),26.);
+ c+=mix(vec3(.62,.85,.78),vec3(1.,.74,.55),dawn)*(s>0.?s/(1.+s*2.2):max(s,-.12))*.8;c+=vec3(.5,.72,.66)*dot(g,normalize(uMoon-v+.001))*-.35;
+ vec2 md=uMoon-v;md.x*=asp;float ml=length(md);md/=ml+.001;                                                             // moonlit faces of the waves
+ float face=dot(sw,md),crest=smoothstep(.40,.72,wv.x)*uWind;
+ vec3 tint=mix(vec3(.42,.78,.70),vec3(.95,.70,.58),dawn);
+ c*=1.+clamp(face*1.25,-.15,.3);c+=tint*(max(0.,face)*.34+crest*.06);
+ vec3 wn=normalize(vec3(sw*3.2+fine*3.4-g*3.,1.)),hl=normalize(vec3(md*min(ml,1.)*.9,1.)+vec3(0.,0.,1.));
+ float glit=pow(max(0.,dot(wn,hl)),190.)*smoothstep(.06,.2,length(sw+fine))*exp(-ml*1.15);c+=mix(vec3(.85,1.,.9),vec3(1.,.8,.62),dawn)*min(glit,1.)*.8*smoothstep(.85,1.25,d);
+ gl_FragColor=vec4(c,1.);}`,{uScene:{value:scene.texture},uWave:{value:null},uCell:{value:wave.uniforms.uCell.value},uMoon:{value:new T.Vector2()},uMoonR:{value:.2}},{blending:T.NoBlending});
+const finalScene=pass(final);
+
+// ---------- Mist over the water: light lost along the way, and moon, sky and firefly light scattered back in ----------
+const mist=new T.Mesh(full,mat(FULL,NOISE+`varying vec2 v;uniform sampler2D uSky;uniform vec2 uRes,uMoon;uniform float uTime,uNight,uScroll,uWind;uniform vec3 uFly[${NF}];
+float hg(float c,float g){return (1.-g*g)/(12.566*pow(1.+g*g-2.*g*c,1.5));}                                              // Henyey-Greenstein phase
+void main(){vec2 px=vec2(v.x*uRes.x,v.y*uRes.y),a=vec2(px.x,px.y-uScroll*.85)/520.,b=vec2(px.x,px.y-uScroll*1.2)/300.;
+ vec2 w=vec2(uTime*.045,uTime*.012);float n=fbm(a+w+fbm(a*1.7-w)*.9),k=fbm(b*vec2(.7,1.)+w*1.9+n);
+ float d=smoothstep(.36,.78,n*.62+k*.38),far=.35+1.25*smoothstep(.25,1.1,v.y),hour=mix(.55,1.25,smoothstep(.1,.95,uNight));
+ float tau=(.03+d*.46)*far*hour*(1.-.3*smoothstep(.62,1.,uNight));vec3 T3=exp(-tau*vec3(.86,1.,1.16));                                              // blue is lost first
+ float dawn=smoothstep(.62,1.,uNight);
+ vec3 zen=texture2D(uSky,vec2(.5,.55)).rgb,hor=texture2D(uSky,normalize(vec2(.1+(v.x-.5)*1.1,1.))*.478+.5).rgb;
+ hor*=mix(vec3(1.),vec3(1.15,.68,.55),dawn);vec3 L=zen*.55+hor*mix(.4,.95,dawn)*(.35+.65*v.y);
+ vec2 md=(v-uMoon)*vec2(uRes.x/uRes.y,1.);L+=vec3(.62,.80,.72)*hg(cos(min(3.1,length(md)*1.5)),.6)*.2*(1.-dawn);
+ for(int i=0;i<${NF};i++){vec2 q=px-vec2(uFly[i].x,uRes.y+uFly[i].y);float r=length(q);L+=vec3(.62,.80,.10)*uFly[i].z*(.95/(1.+r*.045)*smoothstep(300.,0.,r));}
+ vec3 s=L*(1.-T3);gl_FragColor=vec4(pow(s,vec3(1./1.75)),1.-dot(T3,vec3(.333)));}`,{uMoon:final.uniforms.uMoon},{premultipliedAlpha:true}));
+mist.frustumCulled=false;mist.renderOrder=5;over.add(mist);
+
+// ---------- Last pass: motion blur along real velocities, then the colour grade ----------
+const comp=rt(T.UnsignedByteType),speed=rt(T.HalfFloatType);
+// One look per hour: lift (shadows), gamma (mids), gain (highlights), then saturation and contrast. Blended as the night goes on.
+const LOOKS=[
+  {at:0,   lift:[-.010,-.002,.014],gamma:[.97,.98,1.03],gain:[1.04,1.02,.98],sat:1.05,con:.34},   // dusk: green-teal water, warm lights
+  {at:.42, lift:[-.014,-.004,.026],gamma:[.90,.99,1.09],gain:[1.02,1.03,1.02],sat:1.06,con:.42},  // midnight: ink blue, hard contrast
+  {at:.74, lift:[.000,-.006,.030],gamma:[.98,.96,1.10],gain:[1.05,1.00,1.00],sat:1.04,con:.34},   // blue hour: violet shadows
+  {at:1,   lift:[.018,-.008,.022],gamma:[1.10,.95,.97],gain:[1.12,1.01,.92],sat:1.16,con:.30}];   // sunrise: plum shadows, peach light
+const post=mat(FULL,NOISE+`varying vec2 v;uniform sampler2D uImg,uVel;uniform vec2 uRes,uCam;uniform float uTime,uShutter,uSat,uCon;uniform vec3 uLift,uGamma,uGain;
+void main(){vec2 px=1./uRes,m=texture2D(uVel,v).rg;
+ for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 q=texture2D(uVel,v+vec2(cos(a),sin(a))*11.*px).rg;if(dot(q,q)>dot(m,m))m=q;}     // let the blur spill past the outline
+ m*=smoothstep(110.,300.,length(m));                                                                                  // a slow koi stays sharp
+ vec2 b=(m*2.6+uCam)*uShutter;float l=length(b);b*=min(1.,46./max(l,.001));vec3 c;
+ if(l<.6)c=texture2D(uImg,v).rgb;
+ else{float j=hash(v*uRes+fract(uTime)*17.);c=vec3(0.);float w=0.;for(int i=0;i<13;i++){float t=(float(i)+j)/13.-.5,k=1.-abs(t)*.9;c+=texture2D(uImg,clamp(v+b*t*px,0.,1.)).rgb*k;w+=k;}c/=w;}
+ c=max(c*uGain+uLift*(1.-c),0.);c=pow(c,1./uGamma);
+ c=mix(c,c*c*(3.-2.*min(c,1.)),uCon);
+ float y=dot(c,vec3(.2126,.7152,.0722)),mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));c=mix(vec3(y),c,1.+(uSat-1.)*(1.5-(mx-mn)));      // quiet colours gain more than loud ones
+ vec2 e=v-.5;c*=1.-dot(e,e)*.55;c+=(hash(v*uRes+fract(uTime))-.5)*.026*(1.-y*.6);
+ gl_FragColor=vec4(c,1.);}`,{uImg:{value:comp.texture},uVel:{value:speed.texture},uCam:{value:cam2},uShutter:{value:calm?0:1/42},uSat:{value:1},uCon:{value:0},uLift:{value:new T.Vector3()},uGamma:{value:new T.Vector3(1,1,1)},uGain:{value:new T.Vector3(1,1,1)}},{blending:T.NoBlending});
+const postScene=pass(post);
+function grade(p){let i=0;while(i<LOOKS.length-2&&p>LOOKS[i+1].at)i++;const a=LOOKS[i],b=LOOKS[i+1],k=Math.min(1,(p-a.at)/(b.at-a.at)),mix=(x,y)=>x+(y-x)*k,u=post.uniforms;
+  for(const[n,q]of[['uLift','lift'],['uGamma','gamma'],['uGain','gain']])u[n].value.set(...a[q].map((x,j)=>mix(x,b[q][j])));u.uSat.value=mix(a.sat,b.sat);u.uCon.value=mix(a.con,b.con)}
+
+// ---------- Layout, input, loop ----------
+const mouse={x:-999,y:-999};
+let quality=1,slow=0,count=0;                                    // drops the render resolution in steps when frames take too long
+function layout(){
+  W=canvas.clientWidth;H=canvas.clientHeight;D=Math.min(devicePixelRatio||1,small?1.25:1.5)*quality;
+  gl.setPixelRatio(D);gl.setSize(W,H,false);cam.right=W;cam.bottom=-H;cam.updateProjectionMatrix();G.uRes.value.set(W,H);
+  scene.setSize(W*D|0,H*D|0);shadow.setSize(W/5|0,H/5|0);comp.setSize(W*D|0,H*D|0);speed.setSize(W/3|0,H/3|0);
+  const cw=Math.ceil(W/4),ch=Math.ceil(H/4);waveA.setSize(cw,ch);waveB.setSize(cw,ch);wave.uniforms.uCell.value.set(1/cw,1/ch);wave.uniforms.uAspect.value=W/H;
+  flyTop.material.uniforms.uD.value=flyLow.material.uniforms.uD.value=D;
+  tops=parts.map(s=>[s.offsetTop,s.offsetHeight]);kois.forEach(k=>k.place());blocks.forEach(b=>paint(b));
+}
+addEventListener('pointermove',e=>{const ox=mouse.x,oy=mouse.y;mouse.x=e.clientX;mouse.y=e.clientY;if(calm||ox<0)return;
+  const d=Math.hypot(mouse.x-ox,mouse.y-oy),n=Math.min(6,Math.ceil(d/14));for(let i=1;i<=n;i++)drop(ox+(mouse.x-ox)*i/n,oy+(mouse.y-oy)*i/n,15,.05+Math.min(.09,d*.004))},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+addEventListener('pointerdown',e=>{if(calm)return;drop(e.clientX,e.clientY,30,.8);if(e.target.closest('a,button'))return;
+  for(const k of kois){k.goal=[e.clientX,e.clientY];k.wait=7;k.boost=1}},{passive:true});
+
+let gust=0,last=0,seen=0,acc=0,skew=0,clock=20,idle=2;
+function frame(now=performance.now()){
+  const dt=Math.min(.05,(now-last)/1000||.016);const real=now-last;last=now;if(!calm)clock+=dt;
+  if(!calm&&real<400){slow+=real;if(++count===50){if(slow/50>25&&quality>.55){quality*=.82;layout()}slow=count=0}}
+  const sy=scrollY,scroll=sy-seen;seen=sy;const max=document.documentElement.scrollHeight-H,p=max>0?Math.min(1,Math.max(0,sy/max)):0;
+  G.uTime.value=clock;G.uNight.value=p;G.uScroll.value=sy;
+  cam2.y+=(scroll/dt-cam2.y)*(1-Math.exp(-dt*22));if(calm||Math.abs(cam2.y)<4)cam2.y=0;grade(p);
+  gust+=(Math.min(.7,Math.abs(scroll)/dt*.0003)-gust)*(1-Math.exp(-dt*(Math.abs(scroll)>1?5:.8)));G.uWind.value=.62+.38*Math.sin(Math.PI*p)+(calm?0:gust);
+  if(!calm){skew+=(Math.max(-.3,Math.min(.3,scroll/dt*.00012))-skew)*(1-Math.exp(-dt*9));G.uSkew.value=skew;
+    kois.forEach(k=>k.move(dt,scroll));
+    if((idle-=dt)<0){idle=2.6+Math.random()*2;drop(Math.random()*W,Math.random()*H,16,.45)}
+    const a=kois[0].chain[0];if(Math.random()<dt*5)drop(a.x,-a.y,22,.045);
+    acc=Math.min(acc+dt,.05);let shift=-scroll/H;while(acc>=1/60){stepWaves(shift);shift=0;acc-=1/60}if(shift)stepWaves(shift);
+  }else kois.forEach(k=>k.bend());
+  moveFry(calm?.0001:dt,clock,scroll);moveFlies(calm?0:dt,clock,scroll);movePads(clock,sy);
+  for(const b of blocks){const y=b.y-sy;b.m.visible=y<H+60&&y+b.h>-60;b.m.scale.set(b.w,b.h,1);b.m.position.set(b.x+b.w/2,-y-b.h/2,0)}
+  const tall=H>W;final.uniforms.uMoon.value.set(tall?.7-.35*p:.77-.1*p,(tall?.76:.70)+(tall?1.1:2.4)*p);final.uniforms.uMoonR.value=tall?.12:.19;
+  final.uniforms.uWave.value=waveA.texture;
+  gl.setClearColor(0,0);drawSky(p);
+  gl.setRenderTarget(shadow);gl.clear();gl.render(shade,cam);
+  gl.setRenderTarget(scene);gl.clear();gl.render(under,cam);
+  gl.setRenderTarget(speed);gl.clear();if(!calm)gl.render(swift,cam);
+  gl.setRenderTarget(comp);gl.clear();gl.render(finalScene,quadCam);gl.render(over,cam);
+  gl.setRenderTarget(null);gl.render(postScene,quadCam);
+}
+for(const b of blocks){b.ink=new Map([b.el,...b.el.querySelectorAll('*')].map(e=>[e,getComputedStyle(e).color]))}   // read colours before they are hidden
+const font=f=>document.fonts.load(f,'Good A2').catch(()=>{});
+await Promise.race([Promise.all([font('500 40px "Anek Latin"'),font('400 18px "Anek Latin"'),font('900 40px Doto')]),new Promise(r=>setTimeout(r,2500))]);
+W=canvas.clientWidth;H=canvas.clientHeight;
+for(let i=0;i<FRY;i++)fry.push({x:W*.62+Math.random()*160,y:-H*.62+Math.random()*120,vx:40,vy:8,p:Math.random()*9});
+seen=scrollY;layout();document.documentElement.classList.add('gl');
+let queued;new ResizeObserver(()=>{cancelAnimationFrame(queued);queued=requestAnimationFrame(()=>{layout();if(calm)frame()})}).observe(document.body);
+addEventListener('resize',()=>{layout();if(calm)frame()});
+document.fonts.addEventListener?.('loadingdone',()=>{layout();if(calm)frame()});
+if(calm){frame();addEventListener('scroll',()=>frame(),{passive:true})}
+else gl.setAnimationLoop(frame);
+</script>
+</body>
+</html>
