@@ -33,8 +33,8 @@
   const B=Barefoot,$=i=>document.getElementById(i);
   if(!B.open)location.replace('../login/');
   else{
-    B.ready.then(s=>{if(!s.user)return location.replace('../login/');$('mail').textContent=s.user.email;$('plan').textContent=s.member?'Lifetime':'Free';
-      if(s.member){$('do').textContent='Open the Pro designs';$('do').href='../#/library?show=pro'}else{$('do').textContent='Go Unlimited for '+B.C.price;$('do').href='../pricing/'}});
+    B.ready.then(s=>{if(!s.user)return location.replace('../login/');$('mail').textContent=s.user.email;$('plan').textContent=s.member?(s.plan==='yearly'?'Yearly':'Monthly')+', until '+new Date(s.until).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Free';
+      if(s.member){$('do').textContent='Open the Pro designs';$('do').href='../#/library?show=pro'}else{$('do').textContent='Go Unlimited';$('do').href='../pricing/'}});
     $('out').onclick=async()=>{await B.db.auth.signOut();location.href='../'};
   }
 }
