@@ -1,6 +1,41 @@
 /* Designs every visitor sees. Newest first. To add one, copy an entry from "Export JSON backup" into this list. */
 window.BAREFOOT_PUBLISHED = [
   {
+    "id": "jonaki",
+    "title": "Jonaki — Night Studio",
+    "category": "Portfolio",
+    "kind": "Full Template",
+    "description": "A creative studio site set on a pond at night. Two koi swim around the headlines, fireflies light the lily pads, and every move of the pointer sends ripples that bend the water and the type. Scrolling takes the night from 9 PM to a 4 AM sunrise, and all of it is drawn live in the browser with no 3D models or image files.",
+    "tags": [
+      "Portfolio",
+      "Studio",
+      "Creative",
+      "3D",
+      "WebGL",
+      "Three.js",
+      "Shaders",
+      "Scroll story",
+      "Interactive",
+      "Dark"
+    ],
+    "featured": true,
+    "premium": true,
+    "accent": "#F4E04D",
+    "variant": "portfolio",
+    "status": "Live",
+    "createdAt": "2026-12-30",
+    "aiBuilder": "Claude Code",
+    "prompt": "This is a paid Pro design. The full build prompt is not included in the free library.\n\nWHAT THE PRO VERSION COVERS\n- Real-time night pond in Three.js: ripples from the pointer, wind waves, caustics and mist\n- Headlines that live inside the water and bend with it, with real HTML text underneath for search and screen readers\n- Two koi that swim along a bending spine and come when you click the water\n- Wet scales, waxy leaves, dew and petals with physically based materials, lit by the moon and the fireflies\n- A sky with real light scattering that turns to sunrise, plus motion blur and a colour grade for each hour\n- Timeline of fireflies you can drag from 9 PM to 4 AM\n- Breadcrumb that follows the scroll and names the project in view\n- Four sections: hero, studio, work and contact\n- Leaves, fish and flowers drawn entirely by code, so there are no models or pictures to buy\n- Desktop and phone layouts, lower resolution on slow devices, and a reduced-motion version",
+    "figmaPrompt": "",
+    "framerPrompt": "",
+    "codeSnippet": "",
+    "liveUrl": "https://pinkigd.github.io/aimotion/jonaki/",
+    "previewImageUrl": "https://pinkigd.github.io/aimotion/Barefoot-UI-V3-Deploy/previews/jonaki.jpg",
+    "referenceUrl": "",
+    "figmaFileUrl": "",
+    "framerLiveUrl": ""
+  },
+  {
     "id": "tuli",
     "title": "Tuli — Brand Designer Portfolio",
     "category": "Portfolio",
