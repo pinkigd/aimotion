@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in · Barefoot UI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Log in to Barefoot UI.">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../members/members.css">
+</head>
+<body class="m">
+<header><div class="wrap">
+  <a class="logo" href="../" aria-label="Barefoot UI home"><i>b.</i><span>barefoot/<b>ui</b></span></a>
+  <a href="../#/library">Library</a><a class="wide-only" href="../#/library?show=free">Free prompts</a><a href="../pricing/">Pricing</a><a id="who" href="../login/" hidden>Log in</a>
+</div></header>
+
+<main class="desk">
+<section class="card">
+  <h1>Log in or join</h1>
+  <p id="sub">We will email you a link. No password to remember.</p>
+  <div id="live" hidden>
+    <div class="stack" id="g" hidden><button class="go quiet" type="button" id="google">Continue with Google</button></div>
+    <p class="or" id="or" hidden>or</p>
+    <form id="f"><label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><button class="go">Email me a link</button></form>
+    <p class="say" id="say" role="status"></p>
+  </div>
+  <div class="stack" id="soon" hidden><a class="go" href="../#/library?show=free">Browse the free prompts</a></div>
+</section>
+</main>
+<footer><div class="wrap"><span>Original landing page designs and the prompts behind them, by Pinki Ghosh Dastidar.</span><span>© 2026 Barefoot UI</span></div></footer>
+<script src="../members/config.js"></script>
+<script src="../members/members.js"></script>
+<script>
+{const B=Barefoot,who=document.getElementById('who');if(B.open){who.hidden=false;B.ready.then(s=>{if(s.user){who.textContent='Account';who.href='../account/'}})}}
+</script>
+<script>
+{
+  const B=Barefoot,$=i=>document.getElementById(i),next=new URLSearchParams(location.search).get('next')==='pricing'?'pricing/':'account/',back={redirectTo:B.at(next)};
+  if(!B.open){$('soon').hidden=false;$('sub').textContent='Accounts are opening soon. You do not need one for the free prompts.'}
+  else{
+    $('live').hidden=false;if(B.C.google)$('g').hidden=$('or').hidden=false;
+    B.ready.then(s=>{if(s.user)location.replace(B.at(next))});
+    const say=(t,bad)=>{$('say').textContent=t;$('say').className='say'+(bad?' bad':'')};
+    $('google').onclick=()=>B.db.auth.signInWithOAuth({provider:'google',options:back});
+    $('f').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;say('Sending…');
+      const{error}=await B.db.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:back.redirectTo}});
+      say(error?'We could not send it. Please wait a minute and try again.':'Check your inbox and open the link on this device.',error);b.disabled=false});
+  }
+}
+</script>
+</body>
+</html>

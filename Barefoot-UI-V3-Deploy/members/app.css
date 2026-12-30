@@ -1,0 +1,5 @@
+/* Additions inside the library app: pricing link, log in, and the buy box on Pro designs */
+.bf-login{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);font-size:15px;font-weight:500}.bf-login:hover{color:var(--ink)}
+.paid-go.bf>p{display:none}.bf-buy{display:grid;gap:10px;justify-items:start;max-width:260px}.bf-buy span{color:var(--soft);font-size:15px;line-height:1.45}
+.bf-buy .btn{white-space:nowrap}
+@media(max-width:760px){.top .bf-login{margin-left:auto}}

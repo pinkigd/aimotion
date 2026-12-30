@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing · Barefoot UI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One payment for every Pro landing page design and its full build prompt.">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../members/members.css">
+</head>
+<body class="m">
+<header><div class="wrap">
+  <a class="logo" href="../" aria-label="Barefoot UI home"><i>b.</i><span>barefoot/<b>ui</b></span></a>
+  <a href="../#/library">Library</a><a class="wide-only" href="../#/library?show=free">Free prompts</a><a href="../pricing/" aria-current="page">Pricing</a><a id="who" href="../login/" hidden>Log in</a>
+</div></header>
+
+<main>
+<div class="wrap offer">
+  <div>
+    <h1>One price for every Pro design</h1>
+    <p class="lead">Pay once and copy the full build prompt behind every Pro landing page. Paste it into Claude Code, Codex or your own AI builder.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+  <section class="plan" aria-labelledby="pl">
+    <h2 id="pl">Lifetime</h2>
+    <p class="cost"><span id="price">$29</span><small>once, no renewals</small></p>
+    <ul>
+      <li><span><b id="count">All</b> Pro designs, unlimited copying</span></li>
+      <li>The full build prompt for each one</li>
+      <li>Every Pro design added later</li>
+      <li>Use them in your own and client projects</li>
+    </ul>
+    <a class="go" id="buy" href="https://x.com/pinkigd">Follow on X for the launch</a>
+    <p class="note" id="note">Not on sale yet. @pinkigd will post when it opens.</p>
+  </section>
+</div>
+<section class="wrap versus">
+  <h2>What stays free</h2>
+  <table>
+    <thead><tr><th scope="col"><span hidden>Feature</span></th><th scope="col">Free</th><th scope="col">Lifetime</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Live demos of every design</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Prompts for free designs</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Prompts for Pro designs</th><td>No</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Pro designs added later</th><td>No</td><td>Included</td></tr>
+      <tr><th scope="row">Account needed</th><td>No</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="wrap faq">
+  <h2>Before you buy</h2>
+  <div>
+    <details open><summary>What do I get exactly?</summary><p>A written prompt that describes the whole page: layout, colours, type, motion and copy. You paste it into an AI builder and it writes the site. You are buying the prompt, not a hosted website.</p></details>
+    <details><summary>Will my result look identical to the demo?</summary><p>Close, but not pixel for pixel. AI builders make their own choices, so expect to adjust a few things after the first build.</p></details>
+    <details><summary>Does Lifetime ever renew?</summary><p>No. It is a single payment, and Pro designs added later are included.</p></details>
+    <details><summary>Can I use a design for a client?</summary><p>Yes, for your own projects and for client projects. Please do not resell or republish the prompts themselves.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Original landing page designs and the prompts behind them, by Pinki Ghosh Dastidar.</span><span>© 2026 Barefoot UI</span></div></footer>
+<script src="../published.js"></script>
+<script src="../members/config.js"></script>
+<script src="../members/members.js"></script>
+<script>
+{const B=Barefoot,who=document.getElementById('who');if(B.open){who.hidden=false;B.ready.then(s=>{if(s.user){who.textContent='Account';who.href='../account/'}})}}
+</script>
+<script>
+{
+  const B=Barefoot,$=i=>document.getElementById(i),pro=(window.BAREFOOT_PUBLISHED||[]).filter(d=>d.premium),hid=window.BAREFOOT_HIDDEN||[];
+  const inside=['kestrel','forma'].filter(i=>!hid.includes(i)&&!pro.some(d=>d.id===i)).length;       // two older Pro designs ship inside the app
+  $('price').textContent=B.C.price;$('count').textContent='All '+(pro.length+inside);
+  $('wall').replaceChildren(...pro.filter(d=>d.previewImageUrl).slice(0,8).map(d=>{const a=document.createElement('a'),i=new Image;a.href='../#/design/'+encodeURIComponent(d.id);i.src=d.previewImageUrl;i.alt=d.title;a.append(i);return a}));
+  if(B.C.buyUrl)B.ready.then(s=>{const b=$('buy');
+    if(s.member){b.textContent='You have Lifetime. Open the library';b.href='../#/library?show=pro';$('note').textContent=''}
+    else{b.textContent='Get Lifetime for '+B.C.price;b.href=B.open&&!s.user?'../login/?next=pricing':B.checkout();$('note').textContent=B.open&&!s.user?'You will create a free account first, so your designs are saved to it.':'Secure checkout.'}});
+}
+</script>
+</body>
+</html>
